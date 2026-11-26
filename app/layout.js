@@ -1,3 +1,4 @@
+
 import './globals.css';
 
 import Header from '@/components/Header';
@@ -44,12 +45,6 @@ export const metadata = {
 
   alternates: {
     canonical: '/',
-  },
-
-  icons: {
-    icon: '/logo.png',
-    shortcut: '/logo.png',
-    apple: '/logo.png',
   },
 
   openGraph: {
