@@ -273,9 +273,7 @@ function AdvertisementBanner() {
         </p>
 
         <a
-          href="https://wa.me/994553737900"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="mailto:panoramaxeber@gmail.com?subject=Reklam%20yerl%C9%99%C5%9Fdirm%C9%99%20m%C3%BCraci%C9%99ti"
           className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#173B61] transition-all hover:-translate-y-0.5 hover:bg-slate-100"
         >
           Reklam yerləşdir
