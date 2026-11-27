@@ -9,11 +9,10 @@ const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/panoramaxeber',
   facebook: 'https://www.facebook.com/profile.php?id=61594450214117',
   telegram: 'https://t.me/panoramaxeberinfoaz',
-  whatsapp: 'https://wa.me/994553737900',
 };
 
 // =====================================================
-// SOS─░AL ─░KONLAR
+// SOSİAL İKONLAR
 // =====================================================
 
 function InstagramIcon() {
@@ -85,24 +84,9 @@ function TelegramIcon() {
   );
 }
 
-function WhatsAppIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        fill="currentColor"
-        d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.1-.3.2-.5.1-1.5-.7-2.5-1.3-3.5-2.9-.3-.5.3-.4.8-1.3.1-.2.1-.3 0-.5-.1-.1-.5-1.2-.7-1.6-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.6 2.5.1.3.2.6.4.9.9 1.7 2.3 3.1 4.1 3.9.6.3 1.1.5 1.5.6.6.2 1.1.2 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1-.1-.1-.2-.2-.4-.3Z"
-      />
-    </svg>
-  );
-}
 
 // =====================================================
-// SOS─░AL D├£YM╞Å
+// SOSİAL DÜYMƏ
 // =====================================================
 
 function SocialButton({ href, label, children }) {
@@ -185,7 +169,7 @@ export default function Header() {
         );
 
         if (!response.ok) {
-          throw new Error('Hava m╔Ölumat─▒ al─▒nmad─▒');
+          throw new Error('Hava məlumatı alınmadı');
         }
 
         const data = await response.json();
@@ -197,7 +181,7 @@ export default function Header() {
           code: data.current.weather_code,
         });
       } catch (error) {
-        console.error('Hava x╔Ötas─▒:', error);
+        console.error('Hava xətası:', error);
       }
     }
 
@@ -212,81 +196,81 @@ export default function Header() {
   }, []);
 
   // =====================================================
-  // HAVA M╞ÅLUMATI
+  // HAVA MƏLUMATI
   // =====================================================
 
   function getWeatherInfo(code) {
     if (code === 0) {
       return {
-        icon: 'ΓÿÇ∩╕Å',
-        text: 'A├º─▒q hava',
+        icon: '☀️',
+        text: 'Açıq hava',
       };
     }
 
     if (code === 1 || code === 2) {
       return {
-        icon: '≡ƒîñ∩╕Å',
+        icon: '🌤️',
         text: 'Az buludlu',
       };
     }
 
     if (code === 3) {
       return {
-        icon: 'Γÿü∩╕Å',
+        icon: '☁️',
         text: 'Buludlu',
       };
     }
 
     if (code === 45 || code === 48) {
       return {
-        icon: '≡ƒî½∩╕Å',
-        text: 'Dumanl─▒',
+        icon: '🌫️',
+        text: 'Dumanlı',
       };
     }
 
     if (code >= 51 && code <= 57) {
       return {
-        icon: '≡ƒîª∩╕Å',
-        text: '├çiskin',
+        icon: '🌦️',
+        text: 'Çiskin',
       };
     }
 
     if (code >= 61 && code <= 67) {
       return {
-        icon: '≡ƒîº∩╕Å',
-        text: 'Ya─ƒ─▒┼ƒl─▒',
+        icon: '🌧️',
+        text: 'Yağışlı',
       };
     }
 
     if (code >= 71 && code <= 77) {
       return {
-        icon: 'Γ¥ä∩╕Å',
-        text: 'Qarl─▒',
+        icon: '❄️',
+        text: 'Qarlı',
       };
     }
 
     if (code >= 80 && code <= 82) {
       return {
-        icon: '≡ƒîª∩╕Å',
-        text: 'Ya─ƒ─▒┼ƒl─▒',
+        icon: '🌦️',
+        text: 'Yağışlı',
       };
     }
 
     if (code >= 95) {
       return {
-        icon: 'Γ¢ê∩╕Å',
-        text: '┼₧im┼ƒ╔Ökli',
+        icon: '⛈️',
+        text: 'Şimşəkli',
       };
     }
 
     return {
-      icon: '≡ƒîñ∩╕Å',
+      icon: '🌤️',
       text: 'Hava',
     };
   }
 
   // =====================================================
-  // AXTARI┼₧
+  // AXTARIŞ
   // =====================================================
 
   function handleSearch(e) {
@@ -309,7 +293,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-white shadow-sm">
 
       {/* =================================================
-          YUXARI ─░NFORMAS─░YA X╞ÅTT─░
+          YUXARI İNFORMASİYA XƏTTİ
       ================================================= */}
 
       <div className="hidden lg:block bg-[#111827] text-white">
@@ -321,7 +305,7 @@ export default function Header() {
             <div className="flex items-center gap-5 text-gray-300">
 
               <span>
-                PANORAMA X╞ÅB╞ÅR PORTALI
+                PANORAMA XƏBƏR PORTALI
               </span>
 
               <span className="text-gray-600">
@@ -329,7 +313,7 @@ export default function Header() {
               </span>
 
               <span>
-                Az╔Örbaycandan v╔Ö d├╝nyadan ╔Ön son x╔Öb╔Örl╔Ör
+                Azərbaycandan və dünyadan ən son xəbərlər
               </span>
 
             </div>
@@ -337,7 +321,7 @@ export default function Header() {
             <div className="flex items-center gap-5">
 
               <span>
-                Bak─▒
+                Bakı
               </span>
 
               <span className="text-gray-500">
@@ -353,7 +337,7 @@ export default function Header() {
       </div>
 
       {/* =================================================
-          ╞ÅSAS HEADER
+          ƏSAS HEADER
       ================================================= */}
 
       <div className="bg-white">
@@ -409,7 +393,7 @@ export default function Header() {
                 </div>
 
                 <div className="text-[9px] md:text-[10px] uppercase tracking-[0.28em] text-gray-400 mt-1">
-                  X╞ÅB╞ÅR PORTALI
+                  XƏBƏR PORTALI
                 </div>
 
               </div>
@@ -429,19 +413,19 @@ export default function Header() {
                 <div className="flex items-center gap-3">
 
                   <div className="text-2xl">
-                    {weatherInfo?.icon || '≡ƒîñ∩╕Å'}
+                    {weatherInfo?.icon || '🌤️'}
                   </div>
 
                   <div>
 
                     <div className="text-[9px] uppercase tracking-widest text-gray-400">
-                      Bak─▒
+                      Bakı
                     </div>
 
                     <div className="font-bold text-sm text-[#111827]">
                       {weather
-                        ? `${weather.temperature}┬░C`
-                        : '--┬░C'}
+                        ? `${weather.temperature}°C`
+                        : '--°C'}
                     </div>
 
                   </div>
@@ -455,7 +439,7 @@ export default function Header() {
                 <div>
 
                   <div className="text-[9px] uppercase tracking-widest text-gray-400">
-                    ─░ndi
+                    İndi
                   </div>
 
                   <div className="font-mono font-bold text-sm text-[#111827]">
@@ -469,12 +453,12 @@ export default function Header() {
             </div>
 
             {/* =================================================
-                SOS─░AL + AXTARI┼₧
+                SOSİAL + AXTARIŞ
             ================================================= */}
 
             <div className="flex items-center gap-3">
 
-              {/* SOS─░AL ┼₧╞ÅB╞ÅK╞ÅL╞ÅR */}
+              {/* SOSİAL ŞƏBƏKƏLƏR */}
 
               <div className="hidden md:flex items-center gap-1.5">
 
@@ -499,16 +483,9 @@ export default function Header() {
                   <TelegramIcon />
                 </SocialButton>
 
-                <SocialButton
-                  href={SOCIAL_LINKS.whatsapp}
-                  label="WhatsApp"
-                >
-                  <WhatsAppIcon />
-                </SocialButton>
-
               </div>
 
-              {/* DESKTOP AXTARI┼₧ */}
+              {/* DESKTOP AXTARIŞ */}
 
               <form
                 onSubmit={handleSearch}
@@ -520,7 +497,7 @@ export default function Header() {
                   onChange={(e) =>
                     setQ(e.target.value)
                   }
-                  placeholder="X╔Öb╔Ör axtar..."
+                  placeholder="Xəbər axtar..."
                   className="w-44 px-4 text-sm outline-none bg-white"
                 />
 
@@ -553,7 +530,7 @@ export default function Header() {
 
               </form>
 
-              {/* MOB─░L MENYU */}
+              {/* MOBİL MENYU */}
 
               <button
                 type="button"
@@ -583,7 +560,7 @@ export default function Header() {
       </div>
 
       {/* =================================================
-          MOB─░L SOS─░AL ─░KONLAR
+          MOBİL SOSİAL İKONLAR
       ================================================= */}
 
       <div className="md:hidden flex items-center justify-center gap-2 py-3 border-t border-gray-100 bg-white">
@@ -609,17 +586,10 @@ export default function Header() {
           <TelegramIcon />
         </SocialButton>
 
-        <SocialButton
-          href={SOCIAL_LINKS.whatsapp}
-          label="WhatsApp"
-        >
-          <WhatsAppIcon />
-        </SocialButton>
-
       </div>
 
       {/* =================================================
-          ╞ÅSAS MENYU
+          ƏSAS MENYU
       ================================================= */}
 
       <nav className="bg-[#172b4d]">
@@ -632,7 +602,7 @@ export default function Header() {
               href="/"
               className="h-12 flex items-center px-4 text-white text-sm font-bold bg-[#2563eb] hover:bg-[#1d4ed8] transition"
             >
-              ╞Åsas s╔Öhif╔Ö
+              Əsas səhifə
             </Link>
 
             {CATEGORIES.map((category) => (
@@ -649,12 +619,12 @@ export default function Header() {
               href="/"
               className="ml-auto text-gray-300 text-xs font-semibold hover:text-white transition"
             >
-              B├╝t├╝n x╔Öb╔Örl╔Ör ΓåÆ
+              Bütün xəbərlər →
             </Link>
 
           </div>
 
-          {/* TABLET / MOB─░L */}
+          {/* TABLET / MOBİL */}
 
           <div className="lg:hidden flex items-center h-11 overflow-x-auto">
 
@@ -662,7 +632,7 @@ export default function Header() {
               href="/"
               className="text-white text-xs font-bold px-3 whitespace-nowrap"
             >
-              ╞Åsas
+              Əsas
             </Link>
 
             {CATEGORIES.slice(0, 5).map(
@@ -684,7 +654,7 @@ export default function Header() {
       </nav>
 
       {/* =================================================
-          MOB─░L MENYU
+          MOBİL MENYU
       ================================================= */}
 
       {menuOpen && (
@@ -692,7 +662,7 @@ export default function Header() {
 
           <div className="max-w-7xl mx-auto px-4 py-4">
 
-            {/* AXTARI┼₧ */}
+            {/* AXTARIŞ */}
 
             <form
               onSubmit={handleSearch}
@@ -704,7 +674,7 @@ export default function Header() {
                 onChange={(e) =>
                   setQ(e.target.value)
                 }
-                placeholder="X╔Öb╔Ör axtar..."
+                placeholder="Xəbər axtar..."
                 className="flex-1 min-w-0 px-4 py-3 text-sm outline-none"
               />
 
@@ -717,7 +687,7 @@ export default function Header() {
 
             </form>
 
-            {/* KATEQOR─░YALAR */}
+            {/* KATEQORİYALAR */}
 
             <div className="grid grid-cols-2 gap-1">
 
@@ -726,7 +696,7 @@ export default function Header() {
                 onClick={() => setMenuOpen(false)}
                 className="p-3 bg-gray-50 text-sm font-semibold text-[#172b4d]"
               >
-                ╞Åsas s╔Öhif╔Ö
+                Əsas səhifə
               </Link>
 
               {CATEGORIES.map((category) => (
@@ -744,26 +714,26 @@ export default function Header() {
 
             </div>
 
-            {/* MOB─░L HAVA */}
+            {/* MOBİL HAVA */}
 
             <div className="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between">
 
               <div className="flex items-center gap-3">
 
                 <span className="text-xl">
-                  {weatherInfo?.icon || '≡ƒîñ∩╕Å'}
+                  {weatherInfo?.icon || '🌤️'}
                 </span>
 
                 <div>
 
                   <div className="text-[9px] uppercase tracking-widest text-gray-400">
-                    Bak─▒
+                    Bakı
                   </div>
 
                   <div className="font-bold text-sm">
                     {weather
-                      ? `${weather.temperature}┬░C`
-                      : '--┬░C'}
+                      ? `${weather.temperature}°C`
+                      : '--°C'}
                   </div>
 
                 </div>
@@ -792,3 +762,4 @@ export default function Header() {
     </header>
   );
 }
+
