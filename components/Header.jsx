@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -9,10 +9,11 @@ const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/panoramaxeber',
   facebook: 'https://www.facebook.com/profile.php?id=61594450214117',
   telegram: 'https://t.me/panoramaxeberinfoaz',
+  whatsapp: 'https://wa.me/994553737900',
 };
 
 // =====================================================
-// SOSİAL İKONLAR
+// SOS─░AL ─░KONLAR
 // =====================================================
 
 function InstagramIcon() {
@@ -84,8 +85,24 @@ function TelegramIcon() {
   );
 }
 
+function WhatsAppIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        fill="currentColor"
+        d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.1-.3.2-.5.1-1.5-.7-2.5-1.3-3.5-2.9-.3-.5.3-.4.8-1.3.1-.2.1-.3 0-.5-.1-.1-.5-1.2-.7-1.6-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.6 2.5.1.3.2.6.4.9.9 1.7 2.3 3.1 4.1 3.9.6.3 1.1.5 1.5.6.6.2 1.1.2 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1-.1-.1-.2-.2-.4-.3Z"
+      />
+    </svg>
+  );
+}
+
 // =====================================================
-// SOSİAL DÜYMƏ
+// SOS─░AL D├£YM╞Å
 // =====================================================
 
 function SocialButton({ href, label, children }) {
@@ -96,56 +113,29 @@ function SocialButton({ href, label, children }) {
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:border-red-600 hover:bg-red-600 hover:text-white"
+      className="
+        w-9
+        h-9
+        rounded-full
+        border
+        border-gray-200
+        bg-white
+        text-[#172b4d]
+        flex
+        items-center
+        justify-center
+        hover:bg-[#172b4d]
+        hover:text-white
+        hover:border-[#172b4d]
+        transition-all
+        duration-200
+        shadow-sm
+      "
     >
       {children}
     </a>
   );
 }
-
-// =====================================================
-// HAVA MƏLUMATI
-// =====================================================
-
-function getWeatherInfo(code) {
-  if (code === 0) {
-    return { icon: '☀️', text: 'Açıq hava' };
-  }
-
-  if ([1, 2].includes(code)) {
-    return { icon: '🌤️', text: 'Az buludlu' };
-  }
-
-  if (code === 3) {
-    return { icon: '☁️', text: 'Buludlu' };
-  }
-
-  if ([45, 48].includes(code)) {
-    return { icon: '🌫️', text: 'Dumanlı' };
-  }
-
-  if ([51, 53, 55, 56, 57].includes(code)) {
-    return { icon: '🌦️', text: 'Çiskin' };
-  }
-
-  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
-    return { icon: '🌧️', text: 'Yağışlı' };
-  }
-
-  if ([71, 73, 75, 77, 85, 86].includes(code)) {
-    return { icon: '❄️', text: 'Qarlı' };
-  }
-
-  if ([95, 96, 99].includes(code)) {
-    return { icon: '⛈️', text: 'Şimşəkli' };
-  }
-
-  return { icon: '🌤️', text: 'Hava məlumatı' };
-}
-
-// =====================================================
-// HEADER
-// =====================================================
 
 export default function Header() {
   const router = useRouter();
@@ -156,20 +146,22 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // =====================================================
-  // SAAT
+  // CANLI SAAT
   // =====================================================
 
   useEffect(() => {
-    const updateTime = () => {
+    function updateTime() {
       const now = new Date();
 
       setTime(
         now.toLocaleTimeString('az-AZ', {
           hour: '2-digit',
           minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
         })
       );
-    };
+    }
 
     updateTime();
 
@@ -179,451 +171,616 @@ export default function Header() {
   }, []);
 
   // =====================================================
-  // BAKI HAVA MƏLUMATI
+  // BAKI HAVA
   // =====================================================
 
   useEffect(() => {
-    let mounted = true;
-
-    const fetchWeather = async () => {
+    async function getWeather() {
       try {
         const response = await fetch(
-          'https://api.open-meteo.com/v1/forecast?latitude=40.4093&longitude=49.8671&current=temperature_2m,weather_code&timezone=Asia%2FBaku'
+          'https://api.open-meteo.com/v1/forecast?latitude=40.4093&longitude=49.8671&current=temperature_2m,weather_code&timezone=Asia%2FBaku',
+          {
+            cache: 'no-store',
+          }
         );
 
         if (!response.ok) {
-          throw new Error('Hava məlumatı əldə edilmədi');
+          throw new Error('Hava m╔Ölumat─▒ al─▒nmad─▒');
         }
 
         const data = await response.json();
 
-        if (!mounted || !data.current) {
-          return;
-        }
-
-        const info = getWeatherInfo(data.current.weather_code);
-
         setWeather({
-          temperature: Math.round(data.current.temperature_2m),
-          icon: info.icon,
-          text: info.text,
+          temperature: Math.round(
+            data.current.temperature_2m
+          ),
+          code: data.current.weather_code,
         });
       } catch (error) {
-        console.error('Hava məlumatı xətası:', error);
+        console.error('Hava x╔Ötas─▒:', error);
       }
-    };
+    }
 
-    fetchWeather();
+    getWeather();
 
-    const interval = setInterval(fetchWeather, 30 * 60 * 1000);
+    const interval = setInterval(
+      getWeather,
+      30 * 60 * 1000
+    );
 
-    return () => {
-      mounted = false;
-      clearInterval(interval);
-    };
+    return () => clearInterval(interval);
   }, []);
 
   // =====================================================
-  // AXTARIŞ
+  // HAVA M╞ÅLUMATI
   // =====================================================
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-
-    const searchValue = q.trim();
-
-    if (!searchValue) {
-      return;
+  function getWeatherInfo(code) {
+    if (code === 0) {
+      return {
+        icon: 'ΓÿÇ∩╕Å',
+        text: 'A├º─▒q hava',
+      };
     }
 
-    setMenuOpen(false);
+    if (code === 1 || code === 2) {
+      return {
+        icon: '≡ƒîñ∩╕Å',
+        text: 'Az buludlu',
+      };
+    }
 
-    router.push(`/axtar?q=${encodeURIComponent(searchValue)}`);
-  };
+    if (code === 3) {
+      return {
+        icon: 'Γÿü∩╕Å',
+        text: 'Buludlu',
+      };
+    }
+
+    if (code === 45 || code === 48) {
+      return {
+        icon: '≡ƒî½∩╕Å',
+        text: 'Dumanl─▒',
+      };
+    }
+
+    if (code >= 51 && code <= 57) {
+      return {
+        icon: '≡ƒîª∩╕Å',
+        text: '├çiskin',
+      };
+    }
+
+    if (code >= 61 && code <= 67) {
+      return {
+        icon: '≡ƒîº∩╕Å',
+        text: 'Ya─ƒ─▒┼ƒl─▒',
+      };
+    }
+
+    if (code >= 71 && code <= 77) {
+      return {
+        icon: 'Γ¥ä∩╕Å',
+        text: 'Qarl─▒',
+      };
+    }
+
+    if (code >= 80 && code <= 82) {
+      return {
+        icon: '≡ƒîª∩╕Å',
+        text: 'Ya─ƒ─▒┼ƒl─▒',
+      };
+    }
+
+    if (code >= 95) {
+      return {
+        icon: 'Γ¢ê∩╕Å',
+        text: '┼₧im┼ƒ╔Ökli',
+      };
+    }
+
+    return {
+      icon: '≡ƒîñ∩╕Å',
+      text: 'Hava',
+    };
+  }
 
   // =====================================================
-  // MOBİL MENYU
+  // AXTARI┼₧
   // =====================================================
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  function handleSearch(e) {
+    e.preventDefault();
+
+    if (q.trim()) {
+      router.push(
+        `/axtar?q=${encodeURIComponent(q.trim())}`
+      );
+
+      setMenuOpen(false);
+    }
+  }
+
+  const weatherInfo = weather
+    ? getWeatherInfo(weather.code)
+    : null;
 
   return (
-    <header className="w-full bg-white">
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
 
-      {/* =====================================================
-          YUXARI MƏLUMAT PANELİ
-      ===================================================== */}
+      {/* =================================================
+          YUXARI ─░NFORMAS─░YA X╞ÅTT─░
+      ================================================= */}
 
-      <div className="border-b border-gray-200 bg-gray-50">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 text-xs text-gray-600">
+      <div className="hidden lg:block bg-[#111827] text-white">
 
-          <div className="flex items-center gap-3">
-            <span className="font-semibold text-gray-700">
-              PANORAMA
-            </span>
+        <div className="max-w-7xl mx-auto px-4">
 
-            <span className="hidden sm:inline">
-              Aktual xəbərlər və son hadisələr
-            </span>
+          <div className="h-9 flex items-center justify-between text-[11px]">
+
+            <div className="flex items-center gap-5 text-gray-300">
+
+              <span>
+                PANORAMA X╞ÅB╞ÅR PORTALI
+              </span>
+
+              <span className="text-gray-600">
+                |
+              </span>
+
+              <span>
+                Az╔Örbaycandan v╔Ö d├╝nyadan ╔Ön son x╔Öb╔Örl╔Ör
+              </span>
+
+            </div>
+
+            <div className="flex items-center gap-5">
+
+              <span>
+                Bak─▒
+              </span>
+
+              <span className="text-gray-500">
+                {time || '--:--:--'}
+              </span>
+
+            </div>
+
           </div>
 
-          <div className="flex items-center gap-3">
-
-            {weather && (
-              <div className="flex items-center gap-1">
-                <span>{weather.icon}</span>
-
-                <span>
-                  {weather.temperature}°C
-                </span>
-
-                <span className="hidden sm:inline">
-                  {weather.text}
-                </span>
-              </div>
-            )}
-
-            {time && (
-              <div className="font-semibold tabular-nums">
-                {time}
-              </div>
-            )}
-
-          </div>
         </div>
+
       </div>
 
-      {/* =====================================================
-          ƏSAS HEADER
-      ===================================================== */}
+      {/* =================================================
+          ╞ÅSAS HEADER
+      ================================================= */}
 
-      <div className="mx-auto max-w-6xl px-4">
+      <div className="bg-white">
 
-        <div className="flex min-h-[105px] items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4">
 
-          {/* LOGO */}
+          <div className="min-h-[92px] flex items-center justify-between gap-6">
 
-          <Link
-            href="/"
-            onClick={closeMenu}
-            className="flex shrink-0 items-center"
-          >
-            <div className="flex flex-col leading-none">
-              <span className="text-3xl font-black tracking-tight text-gray-900 sm:text-4xl">
-                PANORAMA
-              </span>
-
-              <span className="mt-1 text-[10px] font-semibold tracking-[3px] text-red-600 sm:text-xs">
-                XƏBƏR PORTALI
-              </span>
-            </div>
-          </Link>
-
-          {/* ORTA HİSSƏ */}
-
-          <div className="hidden flex-1 items-center justify-center lg:flex">
-
-            {weather && (
-              <div className="flex items-center gap-3 rounded-lg bg-gray-50 px-5 py-3">
-
-                <span className="text-3xl">
-                  {weather.icon}
-                </span>
-
-                <div>
-                  <div className="text-lg font-bold text-gray-900">
-                    {weather.temperature}°C
-                  </div>
-
-                  <div className="text-xs text-gray-500">
-                    Bakı · {weather.text}
-                  </div>
-                </div>
-
-                <div className="ml-4 border-l border-gray-200 pl-4">
-                  <div className="text-lg font-bold text-gray-900">
-                    {time || '--:--'}
-                  </div>
-
-                  <div className="text-xs text-gray-500">
-                    Bakı vaxtı
-                  </div>
-                </div>
-
-              </div>
-            )}
-
-          </div>
-
-          {/* SAĞ HİSSƏ */}
-
-          <div className="hidden items-center gap-3 md:flex">
-
-            <div className="flex items-center gap-2">
-
-              <SocialButton
-                href={SOCIAL_LINKS.instagram}
-                label="Instagram"
-              >
-                <InstagramIcon />
-              </SocialButton>
-
-              <SocialButton
-                href={SOCIAL_LINKS.facebook}
-                label="Facebook"
-              >
-                <FacebookIcon />
-              </SocialButton>
-
-              <SocialButton
-                href={SOCIAL_LINKS.telegram}
-                label="Telegram"
-              >
-                <TelegramIcon />
-              </SocialButton>
-
-            </div>
-
-          </div>
-
-          {/* MOBİL DÜYMƏ */}
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Menyunu bağla' : 'Menyunu aç'}
-            aria-expanded={menuOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:bg-gray-100 md:hidden"
-          >
-            {menuOpen ? (
-              <svg
-                viewBox="0 0 24 24"
-                width="23"
-                height="23"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            ) : (
-              <svg
-                viewBox="0 0 24 24"
-                width="23"
-                height="23"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <path d="M4 6h16" />
-                <path d="M4 12h16" />
-                <path d="M4 18h16" />
-              </svg>
-            )}
-          </button>
-
-        </div>
-
-        {/* =====================================================
-            AXTARIŞ PANELİ
-        ===================================================== */}
-
-        <div className="hidden border-t border-gray-100 py-3 md:block">
-
-          <div className="flex items-center justify-end">
-
-            <form
-              onSubmit={handleSearch}
-              className="flex w-full max-w-sm items-center"
-            >
-              <input
-                type="search"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Xəbər axtar..."
-                className="h-10 w-full rounded-l-lg border border-gray-200 px-3 text-sm outline-none transition focus:border-red-500"
-              />
-
-              <button
-                type="submit"
-                aria-label="Axtar"
-                className="flex h-10 items-center justify-center rounded-r-lg bg-red-600 px-4 text-white transition hover:bg-red-700"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="19"
-                  height="19"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m20 20-4-4" />
-                </svg>
-              </button>
-
-            </form>
-
-          </div>
-
-        </div>
-
-        {/* =====================================================
-            NAVİQASİYA
-        ===================================================== */}
-
-        <nav className="hidden border-y border-gray-200 md:block">
-
-          <div className="flex items-center justify-between gap-2">
+            {/* =================================================
+                LOGO
+            ================================================= */}
 
             <Link
               href="/"
-              className="whitespace-nowrap border-b-2 border-transparent px-3 py-4 text-sm font-bold text-gray-800 transition hover:border-red-600 hover:text-red-600"
+              className="flex items-center gap-3 group flex-none"
+              onClick={() => setMenuOpen(false)}
             >
-              Ana səhifə
+
+              <div className="relative w-12 h-12">
+
+                <div className="absolute inset-0 rounded-full border-[3px] border-[#172b4d]" />
+
+                <div className="absolute inset-[6px] rounded-full border border-[#2563eb]" />
+
+                <svg
+                  viewBox="0 0 48 48"
+                  className="absolute inset-0 w-full h-full"
+                  fill="none"
+                >
+
+                  <path
+                    d="M9 27C13 27 15 19 19 19C23 19 25 29 29 29C33 29 35 20 39 20"
+                    stroke="#2563eb"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+
+                  <circle
+                    cx="39"
+                    cy="20"
+                    r="2"
+                    fill="#2563eb"
+                  />
+
+                </svg>
+
+              </div>
+
+              <div>
+
+                <div className="text-[25px] md:text-[29px] font-black tracking-[-0.04em] text-[#111827] leading-none group-hover:text-[#2563eb] transition-colors">
+                  PANORAMA
+                </div>
+
+                <div className="text-[9px] md:text-[10px] uppercase tracking-[0.28em] text-gray-400 mt-1">
+                  X╞ÅB╞ÅR PORTALI
+                </div>
+
+              </div>
+
+            </Link>
+
+            {/* =================================================
+                ORTA BLOK
+            ================================================= */}
+
+            <div className="hidden md:flex flex-1 justify-center">
+
+              <div className="flex items-center gap-8">
+
+                {/* HAVA */}
+
+                <div className="flex items-center gap-3">
+
+                  <div className="text-2xl">
+                    {weatherInfo?.icon || '≡ƒîñ∩╕Å'}
+                  </div>
+
+                  <div>
+
+                    <div className="text-[9px] uppercase tracking-widest text-gray-400">
+                      Bak─▒
+                    </div>
+
+                    <div className="font-bold text-sm text-[#111827]">
+                      {weather
+                        ? `${weather.temperature}┬░C`
+                        : '--┬░C'}
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div className="h-9 w-px bg-gray-200" />
+
+                {/* SAAT */}
+
+                <div>
+
+                  <div className="text-[9px] uppercase tracking-widest text-gray-400">
+                    ─░ndi
+                  </div>
+
+                  <div className="font-mono font-bold text-sm text-[#111827]">
+                    {time || '--:--:--'}
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            {/* =================================================
+                SOS─░AL + AXTARI┼₧
+            ================================================= */}
+
+            <div className="flex items-center gap-3">
+
+              {/* SOS─░AL ┼₧╞ÅB╞ÅK╞ÅL╞ÅR */}
+
+              <div className="hidden md:flex items-center gap-1.5">
+
+                <SocialButton
+                  href={SOCIAL_LINKS.instagram}
+                  label="Instagram"
+                >
+                  <InstagramIcon />
+                </SocialButton>
+
+                <SocialButton
+                  href={SOCIAL_LINKS.facebook}
+                  label="Facebook"
+                >
+                  <FacebookIcon />
+                </SocialButton>
+
+                <SocialButton
+                  href={SOCIAL_LINKS.telegram}
+                  label="Telegram"
+                >
+                  <TelegramIcon />
+                </SocialButton>
+
+                <SocialButton
+                  href={SOCIAL_LINKS.whatsapp}
+                  label="WhatsApp"
+                >
+                  <WhatsAppIcon />
+                </SocialButton>
+
+              </div>
+
+              {/* DESKTOP AXTARI┼₧ */}
+
+              <form
+                onSubmit={handleSearch}
+                className="hidden lg:flex items-center border border-gray-200 rounded-full overflow-hidden h-10"
+              >
+
+                <input
+                  value={q}
+                  onChange={(e) =>
+                    setQ(e.target.value)
+                  }
+                  placeholder="X╔Öb╔Ör axtar..."
+                  className="w-44 px-4 text-sm outline-none bg-white"
+                />
+
+                <button
+                  type="submit"
+                  aria-label="Axtar"
+                  className="w-10 h-10 flex items-center justify-center bg-[#172b4d] text-white hover:bg-[#2563eb] transition"
+                >
+
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+
+                    <circle
+                      cx="11"
+                      cy="11"
+                      r="7"
+                    />
+
+                    <path d="m20 20-4-4" />
+
+                  </svg>
+
+                </button>
+
+              </form>
+
+              {/* MOB─░L MENYU */}
+
+              <button
+                type="button"
+                onClick={() =>
+                  setMenuOpen(!menuOpen)
+                }
+                className="lg:hidden w-10 h-10 border border-gray-200 flex items-center justify-center"
+                aria-label="Menyu"
+              >
+
+                <div className="space-y-1">
+
+                  <span className="block w-5 h-[2px] bg-[#172b4d]" />
+                  <span className="block w-5 h-[2px] bg-[#172b4d]" />
+                  <span className="block w-5 h-[2px] bg-[#172b4d]" />
+
+                </div>
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* =================================================
+          MOB─░L SOS─░AL ─░KONLAR
+      ================================================= */}
+
+      <div className="md:hidden flex items-center justify-center gap-2 py-3 border-t border-gray-100 bg-white">
+
+        <SocialButton
+          href={SOCIAL_LINKS.instagram}
+          label="Instagram"
+        >
+          <InstagramIcon />
+        </SocialButton>
+
+        <SocialButton
+          href={SOCIAL_LINKS.facebook}
+          label="Facebook"
+        >
+          <FacebookIcon />
+        </SocialButton>
+
+        <SocialButton
+          href={SOCIAL_LINKS.telegram}
+          label="Telegram"
+        >
+          <TelegramIcon />
+        </SocialButton>
+
+        <SocialButton
+          href={SOCIAL_LINKS.whatsapp}
+          label="WhatsApp"
+        >
+          <WhatsAppIcon />
+        </SocialButton>
+
+      </div>
+
+      {/* =================================================
+          ╞ÅSAS MENYU
+      ================================================= */}
+
+      <nav className="bg-[#172b4d]">
+
+        <div className="max-w-7xl mx-auto px-4">
+
+          <div className="hidden lg:flex items-center h-12">
+
+            <Link
+              href="/"
+              className="h-12 flex items-center px-4 text-white text-sm font-bold bg-[#2563eb] hover:bg-[#1d4ed8] transition"
+            >
+              ╞Åsas s╔Öhif╔Ö
             </Link>
 
             {CATEGORIES.map((category) => (
               <Link
                 key={category.slug}
-                href={`/category/${category.slug}`}
-                className="whitespace-nowrap border-b-2 border-transparent px-2 py-4 text-sm font-semibold text-gray-700 transition hover:border-red-600 hover:text-red-600"
+                href={`/${category.slug}`}
+                className="h-12 flex items-center px-4 text-gray-200 text-sm font-semibold hover:bg-white/10 hover:text-white transition"
               >
                 {category.name}
               </Link>
             ))}
 
+            <Link
+              href="/"
+              className="ml-auto text-gray-300 text-xs font-semibold hover:text-white transition"
+            >
+              B├╝t├╝n x╔Öb╔Örl╔Ör ΓåÆ
+            </Link>
+
           </div>
 
-        </nav>
+          {/* TABLET / MOB─░L */}
 
-      </div>
+          <div className="lg:hidden flex items-center h-11 overflow-x-auto">
 
-      {/* =====================================================
-          MOBİL MENYU
-      ===================================================== */}
+            <Link
+              href="/"
+              className="text-white text-xs font-bold px-3 whitespace-nowrap"
+            >
+              ╞Åsas
+            </Link>
+
+            {CATEGORIES.slice(0, 5).map(
+              (category) => (
+                <Link
+                  key={category.slug}
+                  href={`/${category.slug}`}
+                  className="text-gray-300 text-xs font-semibold px-3 whitespace-nowrap"
+                >
+                  {category.name}
+                </Link>
+              )
+            )}
+
+          </div>
+
+        </div>
+
+      </nav>
+
+      {/* =================================================
+          MOB─░L MENYU
+      ================================================= */}
 
       {menuOpen && (
-        <div className="border-t border-gray-200 bg-white shadow-lg md:hidden">
+        <div className="lg:hidden bg-white border-b border-gray-200 shadow-lg">
 
-          <div className="mx-auto max-w-6xl px-4 py-4">
+          <div className="max-w-7xl mx-auto px-4 py-4">
 
-            {/* MOBİL AXTARIŞ */}
+            {/* AXTARI┼₧ */}
 
             <form
               onSubmit={handleSearch}
-              className="mb-4 flex w-full items-center"
+              className="flex border border-gray-200 mb-4"
             >
+
               <input
-                type="search"
                 value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Xəbər axtar..."
-                className="h-11 w-full rounded-l-lg border border-gray-200 px-3 text-sm outline-none focus:border-red-500"
+                onChange={(e) =>
+                  setQ(e.target.value)
+                }
+                placeholder="X╔Öb╔Ör axtar..."
+                className="flex-1 min-w-0 px-4 py-3 text-sm outline-none"
               />
 
               <button
                 type="submit"
-                className="flex h-11 items-center justify-center rounded-r-lg bg-red-600 px-4 text-white"
+                className="px-5 bg-[#172b4d] text-white text-sm font-semibold"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="19"
-                  height="19"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m20 20-4-4" />
-                </svg>
+                Axtar
               </button>
+
             </form>
 
-            {/* MOBİL HAVA MƏLUMATI */}
+            {/* KATEQOR─░YALAR */}
 
-            {weather && (
-              <div className="mb-4 flex items-center justify-between rounded-lg bg-gray-50 p-3">
-
-                <div className="flex items-center gap-3">
-
-                  <span className="text-2xl">
-                    {weather.icon}
-                  </span>
-
-                  <div>
-                    <div className="font-bold text-gray-900">
-                      Bakı · {weather.temperature}°C
-                    </div>
-
-                    <div className="text-xs text-gray-500">
-                      {weather.text}
-                    </div>
-                  </div>
-
-                </div>
-
-                <div className="font-bold text-gray-800">
-                  {time || '--:--'}
-                </div>
-
-              </div>
-            )}
-
-            {/* MOBİL SOSİAL ŞƏBƏKƏLƏR */}
-
-            <div className="mb-4 flex items-center gap-3">
-
-              <SocialButton
-                href={SOCIAL_LINKS.instagram}
-                label="Instagram"
-              >
-                <InstagramIcon />
-              </SocialButton>
-
-              <SocialButton
-                href={SOCIAL_LINKS.facebook}
-                label="Facebook"
-              >
-                <FacebookIcon />
-              </SocialButton>
-
-              <SocialButton
-                href={SOCIAL_LINKS.telegram}
-                label="Telegram"
-              >
-                <TelegramIcon />
-              </SocialButton>
-
-            </div>
-
-            <div className="border-t border-gray-100 pt-2">
+            <div className="grid grid-cols-2 gap-1">
 
               <Link
                 href="/"
-                onClick={closeMenu}
-                className="block rounded-lg px-3 py-3 text-sm font-bold text-gray-800 transition hover:bg-gray-50 hover:text-red-600"
+                onClick={() => setMenuOpen(false)}
+                className="p-3 bg-gray-50 text-sm font-semibold text-[#172b4d]"
               >
-                Ana səhifə
+                ╞Åsas s╔Öhif╔Ö
               </Link>
 
               {CATEGORIES.map((category) => (
                 <Link
                   key={category.slug}
-                  href={`/category/${category.slug}`}
-                  onClick={closeMenu}
-                  className="block rounded-lg px-3 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 hover:text-red-600"
+                  href={`/${category.slug}`}
+                  onClick={() =>
+                    setMenuOpen(false)
+                  }
+                  className="p-3 bg-gray-50 text-sm font-semibold text-[#172b4d]"
                 >
                   {category.name}
                 </Link>
               ))}
+
+            </div>
+
+            {/* MOB─░L HAVA */}
+
+            <div className="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between">
+
+              <div className="flex items-center gap-3">
+
+                <span className="text-xl">
+                  {weatherInfo?.icon || '≡ƒîñ∩╕Å'}
+                </span>
+
+                <div>
+
+                  <div className="text-[9px] uppercase tracking-widest text-gray-400">
+                    Bak─▒
+                  </div>
+
+                  <div className="font-bold text-sm">
+                    {weather
+                      ? `${weather.temperature}┬░C`
+                      : '--┬░C'}
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div className="text-right">
+
+                <div className="text-[9px] uppercase tracking-widest text-gray-400">
+                  Saat
+                </div>
+
+                <div className="font-mono font-bold text-sm">
+                  {time || '--:--:--'}
+                </div>
+
+              </div>
 
             </div>
 
