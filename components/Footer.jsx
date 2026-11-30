@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { CATEGORIES } from '@/lib/categories';
 
 /* =========================================================
@@ -51,17 +51,6 @@ function TelegramIcon() {
   );
 }
 
-function WhatsAppIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-[18px] w-[18px]"
-      fill="currentColor"
-    >
-      <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5Zm0 17.1a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.8.7.7-2.7-.2-.3A7.6 7.6 0 1 1 12 19.6Zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.7 1-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.2-.3.2-.4 0-.1 0-.3-.1-.4-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.5.5.2.9.4 1.2.5.5.2 1 .2 1.4.1.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3Z" />
-    </svg>
-  );
-}
 
 export default function Footer() {
   return (
@@ -192,19 +181,6 @@ export default function Footer() {
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-all hover:border-white/30 hover:bg-white hover:text-[#0b1220]"
                 >
                   <TelegramIcon />
-                </a>
-
-
-                {/* WhatsApp */}
-
-                <a
-                  href="https://wa.me/994553737900"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-all hover:border-white/30 hover:bg-white hover:text-[#0b1220]"
-                >
-                  <WhatsAppIcon />
                 </a>
 
               </div>
@@ -346,32 +322,6 @@ export default function Footer() {
               </div>
 
 
-              {/* Telefon */}
-
-              <div className="flex gap-3">
-
-                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/5 text-xs">
-                  ☎
-                </span>
-
-                <div>
-
-                  <div className="text-[9px] uppercase tracking-widest text-gray-600">
-                    Telefon
-                  </div>
-
-                  <a
-                    href="tel:+994553737900"
-                    className="mt-1 block text-sm text-gray-400 transition hover:text-white"
-                  >
-                    055 373 79 00
-                  </a>
-
-                </div>
-
-              </div>
-
-
               {/* E-poçt */}
 
               <div className="flex gap-3">
@@ -491,3 +441,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+
