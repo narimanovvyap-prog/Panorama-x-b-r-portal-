@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -9,7 +10,6 @@ const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/panoramaxeber',
   facebook: 'https://www.facebook.com/profile.php?id=61594450214117',
   telegram: 'https://t.me/panoramaxeberinfoaz',
-  whatsapp: 'https://wa.me/994553737900',
 };
 
 /* =========================
@@ -35,7 +35,6 @@ function InstagramIcon() {
         stroke="currentColor"
         strokeWidth="2"
       />
-
       <circle
         cx="12"
         cy="12"
@@ -43,7 +42,6 @@ function InstagramIcon() {
         stroke="currentColor"
         strokeWidth="2"
       />
-
       <circle
         cx="17.5"
         cy="6.5"
@@ -91,27 +89,6 @@ function TelegramIcon() {
       <path
         fill="currentColor"
         d="M21.7 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.3.3Z"
-      />
-    </svg>
-  );
-}
-
-/* =========================
-   WHATSAPP
-========================= */
-
-function WhatsAppIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        fill="currentColor"
-        d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.1-.3.2-.5.1-1.5-.7-2.5-1.3-3.5-2.9-.3-.5.3-.4.8-1.3.1-.2.1-.3 0-.5-.1-.1-.5-1.2-.7-1.6-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.6 2.5.1.3.2.6.4.9.9 1.7 2.3 3.1 4.1 3.9.6.3 1.1.5 1.5.6.6.2 1.1.2 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1-.1-.1-.2-.2-.4-.3Z"
       />
     </svg>
   );
@@ -235,23 +212,18 @@ export default function Header() {
   return (
     <header className="border-b-2 border-ink bg-bg sticky top-0 z-30">
 
-      {/* =========================
-          YUXARI HİSSƏ
-      ========================= */}
+      {/* YUXARI HİSSƏ */}
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
 
         <div className="flex items-center justify-between gap-4">
 
-          {/* =========================
-              LOGO
-          ========================= */}
+          {/* LOGO */}
 
           <Link
             href="/"
             className="flex items-center gap-3 flex-shrink-0"
           >
-
             <div className="w-[34px] h-[34px] flex-shrink-0">
 
               <svg
@@ -260,7 +232,6 @@ export default function Header() {
                 viewBox="0 0 40 40"
                 xmlns="http://www.w3.org/2000/svg"
               >
-
                 <circle
                   cx="20"
                   cy="20"
@@ -297,9 +268,7 @@ export default function Header() {
 
           </Link>
 
-          {/* =========================
-              SAĞ TƏRƏF
-          ========================= */}
+          {/* SAĞ TƏRƏF */}
 
           <div className="flex flex-col items-end gap-2">
 
@@ -313,8 +282,7 @@ export default function Header() {
                 </div>
               )}
 
-              {/* SOSİAL İKONLAR
-                  MOBİLDA DA GÖRÜNÜR */}
+              {/* SOSİAL İKONLAR */}
 
               <div className="flex items-center gap-1.5">
 
@@ -339,28 +307,17 @@ export default function Header() {
                   <TelegramIcon />
                 </SocialIcon>
 
-                <SocialIcon
-                  href={SOCIAL_LINKS.whatsapp}
-                  label="WhatsApp"
-                >
-                  <WhatsAppIcon />
-                </SocialIcon>
-
               </div>
 
             </div>
 
-            {/* =========================
-                DİL SEÇİMİ
-            ========================= */}
+            {/* DİL SEÇİMİ */}
 
             <div className="flex items-center gap-1">
 
               <button
                 type="button"
-                onClick={() =>
-                  changeLanguage('az')
-                }
+                onClick={() => changeLanguage('az')}
                 className={`text-xs font-semibold px-2 py-1 rounded-sm transition ${
                   language === 'az'
                     ? 'bg-ink text-white'
@@ -372,9 +329,7 @@ export default function Header() {
 
               <button
                 type="button"
-                onClick={() =>
-                  changeLanguage('tr')
-                }
+                onClick={() => changeLanguage('tr')}
                 className={`text-xs font-semibold px-2 py-1 rounded-sm transition ${
                   language === 'tr'
                     ? 'bg-ink text-white'
@@ -386,9 +341,7 @@ export default function Header() {
 
               <button
                 type="button"
-                onClick={() =>
-                  changeLanguage('ru')
-                }
+                onClick={() => changeLanguage('ru')}
                 className={`text-xs font-semibold px-2 py-1 rounded-sm transition ${
                   language === 'ru'
                     ? 'bg-ink text-white'
@@ -400,9 +353,7 @@ export default function Header() {
 
             </div>
 
-            {/* =========================
-                DESKTOP AXTARIŞ
-            ========================= */}
+            {/* DESKTOP AXTARIŞ */}
 
             <form
               onSubmit={handleSearch}
@@ -411,9 +362,7 @@ export default function Header() {
 
               <input
                 value={q}
-                onChange={(e) =>
-                  setQ(e.target.value)
-                }
+                onChange={(e) => setQ(e.target.value)}
                 placeholder="Axtar..."
                 className="px-3 py-1.5 text-sm outline-none w-52"
               />
@@ -433,9 +382,7 @@ export default function Header() {
 
       </div>
 
-      {/* =========================
-          NAVİQASİYA
-      ========================= */}
+      {/* NAVİQASİYA */}
 
       <nav className="bg-ink overflow-x-auto">
 
@@ -462,9 +409,7 @@ export default function Header() {
 
       </nav>
 
-      {/* =========================
-          MOBİL SOSİAL İKONLAR
-      ========================= */}
+      {/* MOBİL SOSİAL İKONLAR */}
 
       <div className="sm:hidden flex items-center justify-center gap-2 py-2 border-b border-line bg-bg">
 
@@ -489,18 +434,9 @@ export default function Header() {
           <TelegramIcon />
         </SocialIcon>
 
-        <SocialIcon
-          href={SOCIAL_LINKS.whatsapp}
-          label="WhatsApp"
-        >
-          <WhatsAppIcon />
-        </SocialIcon>
-
       </div>
 
-      {/* =========================
-          MOBİL AXTARIŞ
-      ========================= */}
+      {/* MOBİL AXTARIŞ */}
 
       <form
         onSubmit={handleSearch}
@@ -509,9 +445,7 @@ export default function Header() {
 
         <input
           value={q}
-          onChange={(e) =>
-            setQ(e.target.value)
-          }
+          onChange={(e) => setQ(e.target.value)}
           placeholder="Xəbər axtar..."
           className="flex-1 px-4 py-2 text-sm outline-none"
         />
