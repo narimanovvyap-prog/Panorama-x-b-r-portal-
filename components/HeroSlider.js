@@ -3,7 +3,6 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { categoryName } from '@/lib/categories';
 
 export default function HeroSlider({ articles = [] }) {
   const [current, setCurrent] = useState(0);
@@ -105,30 +104,9 @@ export default function HeroSlider({ articles = [] }) {
               : 'opacity-100 translate-y-0'
           }`}
         >
-          {article.category && (
-            <div className="mb-3">
-              <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
-                {categoryName(article.category)}
-              </span>
-            </div>
-          )}
-
-          <h1 className="max-w-4xl text-[22px] sm:text-[26px] md:text-[32px] lg:text-[36px] font-bold leading-[1.15] tracking-[-0.02em] text-white">
+          <h1 className="line-clamp-3 max-w-5xl text-[18px] font-semibold leading-snug tracking-tight text-white sm:text-[20px] md:text-[24px] lg:text-[26px]">
             {article.title}
           </h1>
-
-          {article.excerpt && (
-            <p className="mt-2 max-w-2xl text-xs sm:text-[13px] md:text-sm leading-relaxed text-white/75 line-clamp-2">
-              {article.excerpt}
-            </p>
-          )}
-
-          <div className="mt-5 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white/90">
-            Xəbəri oxu
-            <span className="transition-transform duration-200 group-hover:translate-x-1">
-              →
-            </span>
-          </div>
         </div>
       </Link>
 
