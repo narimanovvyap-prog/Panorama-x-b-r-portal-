@@ -3,6 +3,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import NewsTicker from '@/components/NewsTicker';
+import Snowfall from '@/components/Snowfall';
 
 import { supabase } from '@/lib/supabaseClient';
 
@@ -118,6 +119,8 @@ export default async function RootLayout({ children }) {
         <main className="min-h-screen">{children}</main>
 
         <Footer />
+
+        <Snowfall />
       </body>
     </html>
   );

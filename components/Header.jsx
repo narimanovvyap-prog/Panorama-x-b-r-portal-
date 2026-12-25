@@ -387,17 +387,26 @@ export default function Header() {
 
             <Link
               href="/"
-              className="flex flex-none items-center"
+              className="group flex flex-none items-center gap-3"
               onClick={() => setMenuOpen(false)}
             >
               <Image
-                src="/panorama-logo.png"
+                src="/panorama-mark.png"
                 alt="PANORAMA Xəbər Portalı"
-                width={112}
-                height={112}
+                width={80}
+                height={80}
                 priority
-                className="h-24 w-24 object-contain sm:h-28 sm:w-28"
+                className="h-14 w-14 object-contain sm:h-16 sm:w-16"
               />
+
+              <div>
+                <div className="text-[22px] font-black leading-none tracking-[-0.04em] text-[#111827] transition-colors group-hover:text-[#2563eb] sm:text-[25px] md:text-[29px]">
+                  PANORAMA
+                </div>
+                <div className="mt-1 text-[9px] uppercase tracking-[0.28em] text-gray-400 sm:text-[10px]">
+                  XƏBƏR PORTALI
+                </div>
+              </div>
             </Link>
 
             {/* =================================================

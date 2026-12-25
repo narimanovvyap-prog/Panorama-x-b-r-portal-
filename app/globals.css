@@ -26,6 +26,36 @@ body {
   margin: 0;
 }
 
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall__flake {
+  position: absolute;
+  top: -1rem;
+  color: #7191b0;
+  opacity: 0.65;
+  line-height: 1;
+  user-select: none;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -3vh, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(18px, 110vh, 0) rotate(360deg);
+  }
+}
+
 code,
 pre,
 .font-mono {
@@ -195,6 +225,10 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .snowfall {
+    display: none;
   }
 
   *,
