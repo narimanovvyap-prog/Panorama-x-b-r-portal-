@@ -107,9 +107,28 @@ export default function AdminDashboard() {
 
       if (error) {
         console.error(error);
+        await supabase.auth.signOut();
+        router.replace('/admin');
+        return;
       }
 
       if (!user) {
+        router.replace('/admin');
+        return;
+      }
+
+      const { data: isAdmin, error: permissionError } =
+        await supabase.rpc('is_admin');
+
+      if (permissionError) {
+        console.error('Admin permission check failed:', permissionError);
+        await supabase.auth.signOut();
+        router.replace('/admin');
+        return;
+      }
+
+      if (!isAdmin) {
+        await supabase.auth.signOut();
         router.replace('/admin');
         return;
       }

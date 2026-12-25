@@ -80,6 +80,137 @@ end;
 $$ language plpgsql security definer;
 
 -- 5) Row Level Security
+-- Admin email addresses are inserted manually in Supabase SQL Editor;
+-- do not place them in client-side code or commit them to this file.
+create table if not exists public.admin_users (
+  email text primary key check (email = lower(btrim(email))),
+  created_at timestamptz not null default now()
+);
+
+alter table public.admin_users enable row level security;
+
+create table if not exists public.admin_login_attempts (
+  email text primary key references public.admin_users(email) on delete cascade,
+  window_started_at timestamptz not null default now(),
+  failure_count integer not null default 0 check (failure_count >= 0),
+  last_attempt_at timestamptz not null default now(),
+  last_notified_at timestamptz
+);
+
+alter table public.admin_login_attempts enable row level security;
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.admin_users
+    where email = lower(trim(coalesce(auth.jwt() ->> 'email', '')))
+  );
+$$;
+
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+
+create or replace function public.clear_admin_login_failures()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.admin_login_attempts
+    set window_started_at = now(),
+        failure_count = 0,
+        last_notified_at = null
+    where email = lower(trim(coalesce(auth.jwt() ->> 'email', '')))
+      and exists (
+        select 1
+        from public.admin_users
+        where email = lower(trim(coalesce(auth.jwt() ->> 'email', '')))
+      );
+$$;
+
+revoke all on function public.clear_admin_login_failures() from public, anon;
+grant execute on function public.clear_admin_login_failures() to authenticated;
+
+create or replace function public.record_admin_login_failure(p_email text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  normalized_email text := lower(trim(coalesce(p_email, '')));
+  attempt_row public.admin_login_attempts%rowtype;
+begin
+  if normalized_email = '' or not exists (
+    select 1 from public.admin_users where email = normalized_email
+  ) then
+    return false;
+  end if;
+
+  insert into public.admin_login_attempts as existing_attempts (
+    email,
+    window_started_at,
+    failure_count,
+    last_attempt_at
+  )
+  values (normalized_email, now(), 1, now())
+  on conflict (email) do update
+    set window_started_at = case
+          when existing_attempts.window_started_at <= now() - interval '15 minutes'
+            then now()
+          else existing_attempts.window_started_at
+        end,
+        failure_count = case
+          when existing_attempts.window_started_at <= now() - interval '15 minutes'
+            then 1
+          else existing_attempts.failure_count + 1
+        end,
+        last_attempt_at = now()
+  returning * into attempt_row;
+
+  if attempt_row.failure_count < 3
+    or (
+      attempt_row.last_notified_at is not null
+      and attempt_row.last_notified_at >= attempt_row.window_started_at
+    ) then
+    return false;
+  end if;
+
+  update public.admin_login_attempts
+    set last_notified_at = now()
+    where email = normalized_email;
+
+  return true;
+end;
+$$;
+
+revoke all on function public.record_admin_login_failure(text)
+  from public, anon, authenticated;
+grant execute on function public.record_admin_login_failure(text)
+  to service_role;
+
+create or replace function public.release_admin_login_alert(p_email text)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.admin_login_attempts
+    set last_notified_at = null
+    where email = lower(trim(coalesce(p_email, '')));
+$$;
+
+revoke all on function public.release_admin_login_alert(text)
+  from public, anon, authenticated;
+grant execute on function public.release_admin_login_alert(text)
+  to service_role;
+
 alter table articles enable row level security;
 
 -- Hər kəs oxuya bilsin (sayt ictimaidir)
@@ -90,15 +221,16 @@ create policy "Public read access" on articles
 -- Yalnız daxil olmuş (admin) istifadəçi əlavə/redaktə/silmə edə bilsin
 drop policy if exists "Authenticated insert" on articles;
 create policy "Authenticated insert" on articles
-  for insert to authenticated with check (true);
+  for insert to authenticated with check (public.is_admin());
 
 drop policy if exists "Authenticated update" on articles;
 create policy "Authenticated update" on articles
-  for update to authenticated using (true);
+  for update to authenticated using (public.is_admin())
+  with check (public.is_admin());
 
 drop policy if exists "Authenticated delete" on articles;
 create policy "Authenticated delete" on articles
-  for delete to authenticated using (true);
+  for delete to authenticated using (public.is_admin());
 
 alter table advertisements enable row level security;
 
@@ -108,15 +240,16 @@ create policy "Public advertisement read" on advertisements
 
 drop policy if exists "Authenticated advertisement insert" on advertisements;
 create policy "Authenticated advertisement insert" on advertisements
-  for insert to authenticated with check (true);
+  for insert to authenticated with check (public.is_admin());
 
 drop policy if exists "Authenticated advertisement update" on advertisements;
 create policy "Authenticated advertisement update" on advertisements
-  for update to authenticated using (true);
+  for update to authenticated using (public.is_admin())
+  with check (public.is_admin());
 
 drop policy if exists "Authenticated advertisement delete" on advertisements;
 create policy "Authenticated advertisement delete" on advertisements
-  for delete to authenticated using (true);
+  for delete to authenticated using (public.is_admin());
 
 -- ============================================================
 -- ŞƏKİL YÜKLƏMƏ ÜÇÜN STORAGE BUCKET
@@ -142,11 +275,13 @@ create policy "Public image read" on storage.objects
 
 drop policy if exists "Authenticated image upload" on storage.objects;
 create policy "Authenticated image upload" on storage.objects
-  for insert to authenticated with check (bucket_id = 'xeber-sekiller');
+  for insert to authenticated
+  with check (bucket_id = 'xeber-sekiller' and public.is_admin());
 
 drop policy if exists "Authenticated image delete" on storage.objects;
 create policy "Authenticated image delete" on storage.objects
-  for delete to authenticated using (bucket_id = 'xeber-sekiller');
+  for delete to authenticated
+  using (bucket_id = 'xeber-sekiller' and public.is_admin());
 
 drop policy if exists "Public video read" on storage.objects;
 create policy "Public video read" on storage.objects
@@ -154,11 +289,13 @@ create policy "Public video read" on storage.objects
 
 drop policy if exists "Authenticated video upload" on storage.objects;
 create policy "Authenticated video upload" on storage.objects
-  for insert to authenticated with check (bucket_id = 'xeber-videolari');
+  for insert to authenticated
+  with check (bucket_id = 'xeber-videolari' and public.is_admin());
 
 drop policy if exists "Authenticated video delete" on storage.objects;
 create policy "Authenticated video delete" on storage.objects
-  for delete to authenticated using (bucket_id = 'xeber-videolari');
+  for delete to authenticated
+  using (bucket_id = 'xeber-videolari' and public.is_admin());
 
 drop policy if exists "Public gallery read" on storage.objects;
 create policy "Public gallery read" on storage.objects
@@ -166,11 +303,13 @@ create policy "Public gallery read" on storage.objects
 
 drop policy if exists "Authenticated gallery upload" on storage.objects;
 create policy "Authenticated gallery upload" on storage.objects
-  for insert to authenticated with check (bucket_id = 'gallery-images');
+  for insert to authenticated
+  with check (bucket_id = 'gallery-images' and public.is_admin());
 
 drop policy if exists "Authenticated gallery delete" on storage.objects;
 create policy "Authenticated gallery delete" on storage.objects
-  for delete to authenticated using (bucket_id = 'gallery-images');
+  for delete to authenticated
+  using (bucket_id = 'gallery-images' and public.is_admin());
 
 drop policy if exists "Public advertisement image read" on storage.objects;
 create policy "Public advertisement image read" on storage.objects
@@ -178,8 +317,10 @@ create policy "Public advertisement image read" on storage.objects
 
 drop policy if exists "Authenticated advertisement image upload" on storage.objects;
 create policy "Authenticated advertisement image upload" on storage.objects
-  for insert to authenticated with check (bucket_id = 'advertisements');
+  for insert to authenticated
+  with check (bucket_id = 'advertisements' and public.is_admin());
 
 drop policy if exists "Authenticated advertisement image delete" on storage.objects;
 create policy "Authenticated advertisement image delete" on storage.objects
-  for delete to authenticated using (bucket_id = 'advertisements');
+  for delete to authenticated
+  using (bucket_id = 'advertisements' and public.is_admin());

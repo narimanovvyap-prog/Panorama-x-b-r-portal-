@@ -21,7 +21,7 @@ Aşağıdakı addımları ardıcıl et. Hər addımda ekran görüntüsü gönd�
 3. Bu layihədəki `supabase-schema.sql` faylının **tam məzmununu** kopyala və oraya yapışdır.
 4. **Run** düyməsinə bas. "Success" mesajı görməlisən.
 
-Bu, `articles` cədvəlini, təhlükəsizlik qaydalarını (RLS) və baxış sayğacı funksiyasını yaradır.
+Bu, cədvəlləri, RLS qaydalarını və baxış sayğacını yaradır. Admin yazma hüquqları yalnız `admin_users` cədvəlindəki e-poçtlara verilir.
 
 ## 3-CÜ ADDIM — Media üçün Storage bucket-ları yarat
 
@@ -44,6 +44,16 @@ Bu, `articles` cədvəlini, təhlükəsizlik qaydalarını (RLS) və baxış say
 5. Yarat.
 
 Bu, admin panelə giriş üçün istifadə edəcəyin hesabdır.
+
+Admin e-poçtunu Supabase **SQL Editor**-də icazə siyahısına əlavə et. E-poçtu layihə fayllarına yazma:
+
+```sql
+insert into public.admin_users (email)
+values (lower(trim('ADMIN_EMAIL_HERE')))
+on conflict (email) do nothing;
+```
+
+Auth hesabının e-poçtu bu siyahıda olmalıdır.
 
 ## 5-Cİ ADDIM — API açarlarını götür
 
@@ -80,6 +90,20 @@ Sonra brauzerdə `http://localhost:3000` aç. `/admin` ünvanından daxil ol və
 5. **Deploy** düyməsinə bas. 1-2 dəqiqəyə saytın canlı olacaq.
 
 ---
+
+## Admin təhlükəsizliyi və şifrə bərpası
+
+- Admin girişinin qorunması üçün `supabase-schema.sql` faylının yenilənmiş tam məzmununu Supabase SQL Editor-də yenidən işə sal. Sonra yuxarıdakı SQL əmri ilə icazəli admin e-poçtunu əlavə et.
+- Supabase **Authentication → URL Configuration → Redirect URLs** bölməsinə aşağıdakı ünvanları əlavə et:
+  - `https://panoramaxeber.info.az/admin/reset-password`
+  - `http://localhost:3000/admin/reset-password` (lokal sınaq üçün)
+- Vercel layihəsinin **Environment Variables** bölməsində bu server açarlarını əlavə et:
+  - `SUPABASE_SERVICE_ROLE_KEY` — Supabase Project Settings → API-dən; `NEXT_PUBLIC_` prefiksi vermə.
+  - `RESEND_API_KEY` — Resend hesabından.
+  - `ADMIN_LOGIN_ALERT_FROM` — Resend-də təsdiqlənmiş göndərən ünvan.
+  - `ADMIN_LOGIN_ALERT_EMAIL` — təhlükəsizlik bildirişlərinin alınacağı ünvan.
+- E-poçt bildirişi yalnız icazəli admin hesabına 15 dəqiqə ərzində 3 ardıcıl uğursuz girişdən sonra göndərilir; uğurlu giriş sayğacı sıfırlayır. Şifrələr saxlanılmır. Resend-də göndərən domenini təsdiqlə və env dəyişənlərindən sonra Vercel-i yenidən deploy et.
+- Supabase Authentication sazlamalarında ictimai qeydiyyatı söndürmək tövsiyə olunur.
 
 ## Sayt necə işləyir?
 
