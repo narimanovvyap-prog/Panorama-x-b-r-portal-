@@ -663,11 +663,11 @@ export default function Header() {
 
           {/* TABLET / MOBİL */}
 
-          <div className="lg:hidden flex items-center h-11 overflow-x-auto">
+          <div className="lg:hidden flex flex-wrap items-center justify-center gap-x-1 px-1 py-1">
 
             <Link
               href="/"
-              className="text-white text-xs font-bold px-3 whitespace-nowrap"
+              className="whitespace-nowrap px-2 py-2 text-xs font-bold text-white"
             >
               Əsas
             </Link>
@@ -676,7 +676,7 @@ export default function Header() {
               <Link
                 key={category.slug}
                 href={`/${category.slug}`}
-                className="text-gray-300 text-xs font-semibold px-3 whitespace-nowrap"
+                className="whitespace-nowrap px-2 py-2 text-xs font-semibold text-gray-300"
               >
                 {category.name}
               </Link>
@@ -684,7 +684,7 @@ export default function Header() {
 
             <Link
               href="/xeberler"
-              className="text-white text-xs font-bold px-3 whitespace-nowrap"
+              className="whitespace-nowrap px-2 py-2 text-xs font-bold text-white"
             >
               Bütün xəbərlər
             </Link>

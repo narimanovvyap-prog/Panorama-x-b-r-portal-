@@ -587,7 +587,7 @@ export default async function HomePage() {
 
             {gündəmNews.length > 0 ? (
 
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
 
                 {gündəmNews.map((article) => (
 

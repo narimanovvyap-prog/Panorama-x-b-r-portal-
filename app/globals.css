@@ -111,7 +111,7 @@ article.prose p {
 
 .news-ticker {
   width: max-content;
-  animation: ticker 30s linear infinite;
+  animation: ticker 55s linear infinite;
   will-change: transform;
 }
 
@@ -121,7 +121,7 @@ article.prose p {
 
 @media (max-width: 640px) {
   .news-ticker {
-    animation-duration: 20s;
+    animation-duration: 45s;
   }
 }
 
