@@ -87,14 +87,6 @@ export default function HeroSlider({ articles = [] }) {
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/5" />
 
-        {/* BAŞ XƏBƏR ETİKETİ */}
-
-        <div className="absolute top-5 left-5 md:top-7 md:left-7">
-          <span className="inline-flex items-center bg-white px-3.5 py-2 text-[10px] font-bold tracking-[0.12em] text-[#172b4d] shadow-sm">
-            BAŞ XƏBƏR
-          </span>
-        </div>
-
         {/* XƏBƏR MƏTNİ */}
 
         <div
