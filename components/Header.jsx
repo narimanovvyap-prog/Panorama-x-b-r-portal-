@@ -616,7 +616,7 @@ export default function Header() {
             ))}
 
             <Link
-              href="/"
+              href="/xeberler"
               className="ml-auto text-gray-300 text-xs font-semibold hover:text-white transition"
             >
               Bütün xəbərlər →
@@ -635,17 +635,22 @@ export default function Header() {
               Əsas
             </Link>
 
-            {CATEGORIES.slice(0, 5).map(
-              (category) => (
-                <Link
-                  key={category.slug}
-                  href={`/${category.slug}`}
-                  className="text-gray-300 text-xs font-semibold px-3 whitespace-nowrap"
-                >
-                  {category.name}
-                </Link>
-              )
-            )}
+            {CATEGORIES.map((category) => (
+              <Link
+                key={category.slug}
+                href={`/${category.slug}`}
+                className="text-gray-300 text-xs font-semibold px-3 whitespace-nowrap"
+              >
+                {category.name}
+              </Link>
+            ))}
+
+            <Link
+              href="/xeberler"
+              className="text-white text-xs font-bold px-3 whitespace-nowrap"
+            >
+              Bütün xəbərlər
+            </Link>
 
           </div>
 

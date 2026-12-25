@@ -84,8 +84,9 @@ Sonra brauzerdə `http://localhost:3000` aç. `/admin` ünvanından daxil ol və
 ## Sayt necə işləyir?
 
 - **Admin panel** (`/admin`): daxil ol, xəbər əlavə et/redaktə et/sil, şəkil və ya video yüklə, "Baş xəbər" işarələ.
-- **Əsas səhifə**: baş xəbər + son xəbərlər + "Ən çox oxunanlar". Videolu xəbər əsas bölmədə idarəetmə düymələri ilə görünür.
-- **Kateqoriya səhifələri** (`/siyaset`, `/iqtisadiyyat` və s.): həmin kateqoriyadakı bütün xəbərlər.
+- **Əsas səhifə**: baş xəbər + Gündəm + kateqoriyalar + video xəbərlər + "Ən çox oxunanlar".
+- **Bütün xəbərlər** (`/xeberler`): bütün paylaşımlar səhifələnmiş siyahıda görünür.
+- **Kateqoriya səhifələri** (`/gundem`, `/siyaset`, `/idman`, `/texnologiya` və s.): həmin kateqoriyadakı xəbərlər. Kateqoriyalar admin paneldə də eyni siyahıdan seçilir.
 - **Xəbər səhifəsi** (`/article/xeber-slug`): tam mətn, şəkil, baxış sayğacı avtomatik artır, "bunları da oxu" bölməsi.
 - **Axtarış** (`/axtar?q=...`): başlıq, qısa təsvir və mətn üzrə axtarır.
 

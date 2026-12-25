@@ -3,6 +3,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { categoryName } from '@/lib/categories';
 
 export default function HeroSlider({ articles = [] }) {
   const [current, setCurrent] = useState(0);
@@ -52,7 +53,7 @@ export default function HeroSlider({ articles = [] }) {
   }
 
   return (
-    <div className="relative group h-[390px] sm:h-[450px] lg:h-[520px] overflow-hidden bg-[#111827]">
+    <div className="relative group h-[240px] sm:h-[290px] lg:h-[340px] overflow-hidden bg-[#111827]">
 
       {/* ƏSAS ŞƏKİL VƏ XƏBƏR */}
 
@@ -107,7 +108,7 @@ export default function HeroSlider({ articles = [] }) {
           {article.category && (
             <div className="mb-3">
               <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
-                {article.category}
+                {categoryName(article.category)}
               </span>
             </div>
           )}

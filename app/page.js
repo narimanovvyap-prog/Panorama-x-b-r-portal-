@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabaseClient';
 import ArticleCard from '@/components/ArticleCard';
 import HeroSlider from '@/components/HeroSlider';
 import NewsTicker from '@/components/NewsTicker';
-import { categoryName, categoryColor } from '@/lib/categories';
+import { CATEGORIES } from '@/lib/categories';
 
 export const revalidate = 0;
 
@@ -159,14 +159,15 @@ function CategorySection({
     <section className="mb-12">
       <SectionTitle
         title={title}
-        href={`/kateqoriya/${category}`}
+        href={`/${category}`}
       />
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
         {articles.map((article) => (
           <ArticleCard
             key={article.id}
             article={article}
+            variant="compact"
           />
         ))}
       </div>
@@ -182,10 +183,10 @@ function VideoSection({ articles }) {
   if (!articles.length) return null;
 
   return (
-    <section className="mb-12">
+    <section id="video-xeberler" className="mb-12">
       <SectionTitle
         title="Video xəbərlər"
-        href="/video"
+        href="#video-xeberler"
       />
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -353,6 +354,13 @@ export default async function HomePage() {
       !article.video_url ||
       article.video_url.trim() === ''
   );
+  const videoNews = articles
+    .filter(
+      (article) =>
+        typeof article.video_url === 'string' &&
+        article.video_url.trim() !== ''
+    )
+    .slice(0, 6);
 
   const featuredArticles = featured.filter(
     (article) =>
@@ -375,40 +383,25 @@ export default async function HomePage() {
     )
     .slice(0, 5);
 
-  /* =======================================================
-     GÜNDƏM
-  ======================================================= */
+  const displayedArticleIds = new Set([
+    ...featuredIds,
+    ...sideNews.map((article) => article.id),
+  ]);
 
-  const gündəmNews = nonVideo
-    .filter(
-      (article) =>
-        !featuredIds.has(article.id)
-    )
-    .slice(5, 15);
-
-  /* =======================================================
-     DİGƏR XƏBƏRLƏR
-  ======================================================= */
-
-  const lowerNews = nonVideo
-    .filter(
-      (article) =>
-        !featuredIds.has(article.id)
-    )
-    .slice(15, 23);
-
-  /* =======================================================
-     KATEQORİYALAR
-  ======================================================= */
-
-  const categoryNews = (category) =>
-    nonVideo
+  const categoryNews = (category, limit = 4) => {
+    const items = nonVideo
       .filter(
         (article) =>
           article.category === category &&
-          !featuredIds.has(article.id)
+          !displayedArticleIds.has(article.id)
       )
-      .slice(0, 4);
+      .slice(0, limit);
+
+    items.forEach((article) => displayedArticleIds.add(article.id));
+    return items;
+  };
+
+  const gündəmNews = categoryNews('gundem', 12);
 
   /* =======================================================
      AKTİV REKLAM
@@ -569,18 +562,19 @@ export default async function HomePage() {
 
             <SectionTitle
               title="Gündəm"
-              href="/xeberler"
+              href="/gundem"
             />
 
             {gündəmNews.length > 0 ? (
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4">
 
                 {gündəmNews.map((article) => (
 
                   <ArticleCard
                     key={article.id}
                     article={article}
+                    variant="compact"
                   />
 
                 ))}
@@ -659,137 +653,24 @@ export default async function HomePage() {
 
       </section>
 
-      {/* =====================================================
-          SİYASƏT
-      ===================================================== */}
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <CategorySection
-          title="Siyasət"
-          category="siyaset"
-          articles={categoryNews('siyaset')}
-        />
-
-      </section>
-
-      {/* =====================================================
-          İQTİSADİYYAT
-      ===================================================== */}
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <CategorySection
-          title="İqtisadiyyat"
-          category="iqtisadiyyat"
-          articles={categoryNews('iqtisadiyyat')}
-        />
-
-      </section>
-
-      {/* =====================================================
-          CƏMİYYƏT
-      ===================================================== */}
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <CategorySection
-          title="Cəmiyyət"
-          category="cemiyyet"
-          articles={categoryNews('cemiyyet')}
-        />
-
-      </section>
-
-      {/* =====================================================
-          DÜNYA
-      ===================================================== */}
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <CategorySection
-          title="Dünya"
-          category="dunya"
-          articles={categoryNews('dunya')}
-        />
-
-      </section>
-
-      {/* =====================================================
-          İDMAN
-      ===================================================== */}
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <CategorySection
-          title="İdman"
-          category="idman"
-          articles={categoryNews('idman')}
-        />
-
-      </section>
-
-      {/* =====================================================
-          MƏDƏNİYYƏT
-      ===================================================== */}
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <CategorySection
-          title="Mədəniyyət"
-          category="medeniyyet"
-          articles={categoryNews('medeniyyet')}
-        />
-
-      </section>
-
-      {/* =====================================================
-          TEXNOLOGİYA
-      ===================================================== */}
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <CategorySection
-          title="Texnologiya"
-          category="texnologiya"
-          articles={categoryNews('texnologiya')}
-        />
-
-      </section>
-
-      {/* =====================================================
-          DİGƏR XƏBƏRLƏR
-      ===================================================== */}
-
-      {lowerNews.length > 0 && (
-
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <section className="mb-12">
-
-            <SectionTitle
-              title="Digər xəbərlər"
-              href="/xeberler"
+      {CATEGORIES.filter((category) => category.slug !== 'gundem').map(
+        (category) => (
+          <section
+            key={category.slug}
+            className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+          >
+            <CategorySection
+              title={category.name}
+              category={category.slug}
+              articles={categoryNews(category.slug, 12)}
             />
-
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-
-              {lowerNews.map((article) => (
-
-                <ArticleCard
-                  key={article.id}
-                  article={article}
-                />
-
-              ))}
-
-            </div>
-
           </section>
-
-        </section>
-
+        )
       )}
+
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <VideoSection articles={videoNews} />
+      </section>
 
       {/* =====================================================
           FOTO / VİDEO
@@ -804,7 +685,8 @@ export default async function HomePage() {
             {/* FOTO */}
 
             <Link
-              href="/foto"
+              id="foto-xeberler"
+              href="#foto-xeberler"
               className="group relative overflow-hidden rounded-2xl bg-[#102A43] p-7"
             >
 
@@ -835,7 +717,7 @@ export default async function HomePage() {
             {/* VIDEO */}
 
             <Link
-              href="/video"
+              href="#video-xeberler"
               className="group relative overflow-hidden rounded-2xl bg-[#1D4E89] p-7"
             >
 

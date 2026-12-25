@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabaseClient';
 import Link from 'next/link';
-import { categoryName, categoryColor } from '@/lib/categories';
+import ArticleCard from '@/components/ArticleCard';
+import { CATEGORIES, categoryName, categoryColor } from '@/lib/categories';
 
 export const revalidate = 0;
 
@@ -45,6 +46,23 @@ async function getData(category) {
 
 export default async function CategoryPage({ params }) {
   const category = params.category;
+  const categoryExists = CATEGORIES.some(
+    (item) => item.slug === category
+  );
+
+  if (!categoryExists) {
+    return (
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <h1 className="text-2xl font-bold">Bölmə tapılmadı</h1>
+        <Link
+          href="/"
+          className="inline-block mt-4 text-sm font-semibold text-blue hover:underline"
+        >
+          Ana səhifəyə qayıt
+        </Link>
+      </main>
+    );
+  }
 
   const { articles, advertisements } = await getData(category);
 
@@ -199,75 +217,14 @@ export default async function CategoryPage({ params }) {
 
       ) : (
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-
+        <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4">
           {articles.map((article) => (
-
-            <Link
+            <ArticleCard
               key={article.id}
-              href={`/article/${article.slug}`}
-              className="group block"
-            >
-
-              {/* ŞƏKİL */}
-
-              <div className="aspect-[16/10] bg-ink2 overflow-hidden mb-3 rounded-sm">
-
-                {article.image_url ? (
-
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={article.image_url}
-                    alt={article.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-
-                ) : (
-
-                  <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
-                    PANORAMA
-                  </div>
-
-                )}
-
-              </div>
-
-              {/* KATEQORİYA */}
-
-              <div
-                className="font-mono text-[10px] font-bold uppercase tracking-wider mb-1"
-                style={{
-                  color: categoryColor(article.category),
-                }}
-              >
-                {article.is_breaking && '🚨 '}
-                {categoryName(article.category)}
-              </div>
-
-              {/* BAŞLIQ */}
-
-              <h2 className="font-serif text-lg font-bold leading-snug line-clamp-2 group-hover:text-blue transition-colors">
-                {article.title}
-              </h2>
-
-              {/* QISA MƏTN */}
-
-              {article.excerpt && (
-                <p className="text-sm text-gray-500 mt-2 leading-relaxed line-clamp-2">
-                  {article.excerpt}
-                </p>
-              )}
-
-              {/* TARİX */}
-
-              <div className="text-[11px] text-gray-400 mt-3">
-                {new Date(article.created_at).toLocaleDateString('az-AZ')}
-              </div>
-
-            </Link>
-
+              article={article}
+              variant="compact"
+            />
           ))}
-
         </section>
 
       )}

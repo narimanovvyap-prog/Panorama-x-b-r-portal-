@@ -29,13 +29,13 @@ export default function ArticleCard({ article, variant = 'default' }) {
   const imageRatio = isFeatured
     ? 'aspect-[16/9] md:aspect-[16/10]'
     : isCompact
-      ? 'aspect-[16/9]'
+      ? 'aspect-[16/9] max-h-32'
       : 'aspect-[16/10]';
 
   const titleSize = isFeatured
     ? 'text-xl md:text-2xl lg:text-[26px]'
     : isCompact
-      ? 'text-sm md:text-[15px]'
+      ? 'text-[13px] md:text-sm'
       : 'text-[17px] md:text-[18px]';
 
   const contentPadding = isCompact ? 'p-3' : isFeatured ? 'p-5' : 'p-4';
@@ -77,6 +77,7 @@ export default function ArticleCard({ article, variant = 'default' }) {
               <img
                 src={article.image_url}
                 alt={article.title || 'Panorama xəbər'}
+                loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-70 pointer-events-none" />
