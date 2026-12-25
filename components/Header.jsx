@@ -9,6 +9,8 @@ const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/panoramaxeber',
   facebook: 'https://www.facebook.com/profile.php?id=61594450214117',
   telegram: 'https://t.me/panoramaxeberinfoaz',
+  x: 'https://x.com/panoramaxeber?s=11',
+  tiktok: 'https://www.tiktok.com/@panoramaxeber?_r=1&_t=ZS-9CRYszMzTPj',
 };
 
 // =====================================================
@@ -79,6 +81,38 @@ function TelegramIcon() {
       <path
         fill="currentColor"
         d="M21.7 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.3.3Z"
+      />
+    </svg>
+  );
+}
+
+function XIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        fill="currentColor"
+        d="M18.901 1.153h3.68L14.54 10.018 24 22.846h-7.406l-5.8-7.584-6.634 7.584H.477l8.597-9.856L0 1.153h7.594l5.243 6.932zm-1.29 19.435h2.039L6.486 3.292H4.298z"
+      />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        fill="currentColor"
+        d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 2.96 1.66 4.07 1.04 1.05 2.4 1.73 3.9 1.94v3.9c-1.4-.05-2.8-.4-4-1.04-.6-.29-1.18-.65-1.71-1.1l-.02 8.2c-.04 1.5-.57 2.93-1.56 4.06-1.64 1.94-4.36 2.58-6.7 1.61-2.34-.97-3.85-3.3-3.77-5.83.06-2.53 1.7-4.77 4.1-5.62.8-.3 1.66-.41 2.52-.31v4.05c-.9-.3-1.9-.15-2.66.4-.75.56-1.16 1.5-1.03 2.42.13.91.79 1.7 1.67 1.99.88.3 1.87.04 2.51-.64.44-.48.68-1.11.68-1.76V.02h.5z"
       />
     </svg>
   );
@@ -358,8 +392,6 @@ export default function Header() {
 
               <div className="relative w-12 h-12">
 
-                <div className="absolute inset-0 rounded-full border-[3px] border-[#172b4d]" />
-
                 <div className="absolute inset-[6px] rounded-full border border-[#2563eb]" />
 
                 <svg
@@ -483,6 +515,20 @@ export default function Header() {
                   <TelegramIcon />
                 </SocialButton>
 
+                <SocialButton
+                  href={SOCIAL_LINKS.x}
+                  label="X"
+                >
+                  <XIcon />
+                </SocialButton>
+
+                <SocialButton
+                  href={SOCIAL_LINKS.tiktok}
+                  label="TikTok"
+                >
+                  <TikTokIcon />
+                </SocialButton>
+
               </div>
 
               {/* DESKTOP AXTARIŞ */}
@@ -584,6 +630,20 @@ export default function Header() {
           label="Telegram"
         >
           <TelegramIcon />
+        </SocialButton>
+
+        <SocialButton
+          href={SOCIAL_LINKS.x}
+          label="X"
+        >
+          <XIcon />
+        </SocialButton>
+
+        <SocialButton
+          href={SOCIAL_LINKS.tiktok}
+          label="TikTok"
+        >
+          <TikTokIcon />
         </SocialButton>
 
       </div>
