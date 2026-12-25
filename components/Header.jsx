@@ -391,7 +391,7 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
             >
               <Image
-                src="/panorama-mark.png"
+                src="/panorama-logo.png"
                 alt="PANORAMA Xəbər Portalı"
                 width={80}
                 height={80}
