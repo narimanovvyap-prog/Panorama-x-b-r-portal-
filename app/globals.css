@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-inter: Arial, Helvetica, sans-serif;
+  --font-source-serif: Georgia, "Times New Roman", serif;
+  --font-ibm-plex-mono: "Courier New", monospace;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-mono: "Courier New", monospace;
+}
+
 /* =========================================
    ƏSAS
    ========================================= */

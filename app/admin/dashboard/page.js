@@ -2,34 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Fraunces, Inter, IBM_Plex_Mono } from 'next/font/google';
 import { supabase } from '@/lib/supabaseClient';
 import { CATEGORIES } from '@/lib/categories';
-
-/* =========================================================
-   TYPOGRAPHY
-========================================================= */
-
-const fraunces = Fraunces({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['600', '700', '900'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-});
-
-const inter = Inter({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-body',
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
-});
-
-const FONT_VARS = `${fraunces.variable} ${inter.variable} ${plexMono.variable}`;
 
 /* =========================================================
    SUPABASE STORAGE BUCKETS
@@ -167,7 +141,7 @@ export default function AdminDashboard() {
   if (loading) {
     return (
       <div
-        className={`${FONT_VARS} min-h-screen flex items-center justify-center`}
+        className="min-h-screen flex items-center justify-center"
         style={{ background: c.paper }}
       >
         <div className="flex items-center gap-3">
@@ -189,7 +163,7 @@ export default function AdminDashboard() {
 
   return (
     <div
-      className={`${FONT_VARS} min-h-screen font-[family-name:var(--font-body)]`}
+      className="min-h-screen font-[family-name:var(--font-body)]"
       style={{
         background: c.paper,
         color: c.text,
