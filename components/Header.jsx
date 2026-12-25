@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { CATEGORIES } from '@/lib/categories';
@@ -386,50 +387,17 @@ export default function Header() {
 
             <Link
               href="/"
-              className="flex items-center gap-3 group flex-none"
+              className="flex flex-none items-center"
               onClick={() => setMenuOpen(false)}
             >
-
-              <div className="relative w-12 h-12">
-
-                <div className="absolute inset-[6px] rounded-full border border-[#2563eb]" />
-
-                <svg
-                  viewBox="0 0 48 48"
-                  className="absolute inset-0 w-full h-full"
-                  fill="none"
-                >
-
-                  <path
-                    d="M9 27C13 27 15 19 19 19C23 19 25 29 29 29C33 29 35 20 39 20"
-                    stroke="#2563eb"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-
-                  <circle
-                    cx="39"
-                    cy="20"
-                    r="2"
-                    fill="#2563eb"
-                  />
-
-                </svg>
-
-              </div>
-
-              <div>
-
-                <div className="text-[25px] md:text-[29px] font-black tracking-[-0.04em] text-[#111827] leading-none group-hover:text-[#2563eb] transition-colors">
-                  PANORAMA
-                </div>
-
-                <div className="text-[9px] md:text-[10px] uppercase tracking-[0.28em] text-gray-400 mt-1">
-                  XƏBƏR PORTALI
-                </div>
-
-              </div>
-
+              <Image
+                src="/panorama-logo.jpg"
+                alt="PANORAMA Xəbər Portalı"
+                width={112}
+                height={112}
+                priority
+                className="h-24 w-24 object-contain sm:h-28 sm:w-28"
+              />
             </Link>
 
             {/* =================================================

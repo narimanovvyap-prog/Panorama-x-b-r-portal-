@@ -1,4 +1,5 @@
 ﻿import Link from 'next/link';
+import Image from 'next/image';
 import { CATEGORIES } from '@/lib/categories';
 
 /* =========================================================
@@ -72,55 +73,15 @@ export default function Footer() {
 
             <Link
               href="/"
-              className="group inline-flex items-center gap-3"
+              className="inline-flex items-center"
             >
-
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20">
-
-                <svg
-                  width="30"
-                  height="30"
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <circle
-                    cx="24"
-                    cy="24"
-                    r="20"
-                    stroke="white"
-                    strokeWidth="2"
-                  />
-
-                  <path
-                    d="M10 27C14 27 15 20 19 20C23 20 24 28 28 28C32 28 34 20 38 20"
-                    stroke="#60A5FA"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-
-                  <circle
-                    cx="38"
-                    cy="20"
-                    r="2"
-                    fill="#60A5FA"
-                  />
-                </svg>
-
-              </div>
-
-              <div>
-
-                <div className="font-serif text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-blue-400">
-                  PANORAMA
-                </div>
-
-                <div className="text-[9px] uppercase tracking-[0.25em] text-gray-500">
-                  Xəbər Portalı
-                </div>
-
-              </div>
-
+              <Image
+                src="/panorama-logo.jpg"
+                alt="PANORAMA Xəbər Portalı"
+                width={128}
+                height={128}
+                className="h-28 w-28 rounded-2xl object-contain"
+              />
             </Link>
 
 
