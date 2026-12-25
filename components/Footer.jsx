@@ -76,11 +76,11 @@ export default function Footer() {
               className="inline-flex items-center"
             >
               <Image
-                src="/panorama-logo.jpg"
+                src="/panorama-logo.png"
                 alt="PANORAMA Xəbər Portalı"
                 width={128}
                 height={128}
-                className="h-28 w-28 rounded-2xl object-contain"
+                className="h-28 w-28 object-contain"
               />
             </Link>
 
