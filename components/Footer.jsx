@@ -52,6 +52,30 @@ function TelegramIcon() {
   );
 }
 
+function XIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-[18px] w-[18px]"
+      fill="currentColor"
+    >
+      <path d="M18.901 1.153h3.68L14.54 10.018 24 22.846h-7.406l-5.8-7.584-6.634 7.584H.477l8.597-9.856L0 1.153h7.594l5.243 6.932zm-1.29 19.435h2.039L6.486 3.292H4.298z" />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-[18px] w-[18px]"
+      fill="currentColor"
+    >
+      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 2.96 1.66 4.07 1.04 1.05 2.4 1.73 3.9 1.94v3.9c-1.4-.05-2.8-.4-4-1.04-.6-.29-1.18-.65-1.71-1.1l-.02 8.2c-.04 1.5-.57 2.93-1.56 4.06-1.64 1.94-4.36 2.58-6.7 1.61-2.34-.97-3.85-3.3-3.77-5.83.06-2.53 1.7-4.77 4.1-5.62.8-.3 1.66-.41 2.52-.31v4.05c-.9-.3-1.9-.15-2.66.4-.75.56-1.16 1.5-1.03 2.42.13.91.79 1.7 1.67 1.99.88.3 1.87.04 2.51-.64.44-.48.68-1.11.68-1.76V.02h.5z" />
+    </svg>
+  );
+}
+
 
 export default function Footer() {
   return (
@@ -142,6 +166,30 @@ export default function Footer() {
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-all hover:border-white/30 hover:bg-white hover:text-[#0b1220]"
                 >
                   <TelegramIcon />
+                </a>
+
+                {/* X */}
+
+                <a
+                  href="https://x.com/panoramaxeber?s=11"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-all hover:border-white/30 hover:bg-white hover:text-[#0b1220]"
+                >
+                  <XIcon />
+                </a>
+
+                {/* TikTok */}
+
+                <a
+                  href="https://www.tiktok.com/@panoramaxeber?_r=1&_t=ZS-9CRYszMzTPj"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-all hover:border-white/30 hover:bg-white hover:text-[#0b1220]"
+                >
+                  <TikTokIcon />
                 </a>
 
               </div>
