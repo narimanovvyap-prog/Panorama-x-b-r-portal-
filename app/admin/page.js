@@ -63,9 +63,6 @@ export default function AdminLoginPage() {
       );
       if (clearFailuresError) {
         console.error('Could not clear admin login failures:', clearFailuresError);
-        await supabase.auth.signOut();
-        setError('Admin təhlükəsizlik sazlaması tamamlanmayıb.');
-        return;
       }
 
       router.replace('/admin/dashboard');
