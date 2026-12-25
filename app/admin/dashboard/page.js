@@ -13,6 +13,7 @@ const NEWS_IMAGE_BUCKET = 'xeber-sekiller';
 const VIDEO_BUCKET = 'xeber-videolari';
 const GALLERY_BUCKET = 'gallery-images';
 const AD_BUCKET = 'advertisements';
+const MAX_ARTICLE_IMAGES = 10;
 
 /* =========================================================
    DESIGN TOKENS
@@ -1004,7 +1005,7 @@ function NewsForm() {
     CATEGORIES?.[0]?.slug || ''
   );
   const [source, setSource] = useState('');
-  const [image, setImage] = useState(null);
+  const [images, setImages] = useState([]);
   const [featured, setFeatured] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
@@ -1014,6 +1015,8 @@ function NewsForm() {
 
     setLoading(true);
     setMessage(null);
+
+    const uploadedImagePaths = [];
 
     try {
       if (!title.trim()) {
@@ -1028,9 +1031,9 @@ function NewsForm() {
         );
       }
 
-      let imageUrl = '';
+      const imageUrls = [];
 
-      if (image) {
+      for (const image of images) {
         const extension =
           image.name.split('.').pop()?.toLowerCase() ||
           'jpg';
@@ -1053,13 +1056,20 @@ function NewsForm() {
           );
         }
 
+        uploadedImagePaths.push(fileName);
+
         const { data: publicUrlData } =
           supabase.storage
             .from(NEWS_IMAGE_BUCKET)
             .getPublicUrl(fileName);
 
-        imageUrl =
-          publicUrlData?.publicUrl || '';
+        if (!publicUrlData?.publicUrl) {
+          throw new Error(
+            'Yüklənən şəklin public linki alınmadı.'
+          );
+        }
+
+        imageUrls.push(publicUrlData.publicUrl);
       }
 
       const slug =
@@ -1074,7 +1084,8 @@ function NewsForm() {
             content: content.trim(),
             category,
             source: source.trim(),
-            image_url: imageUrl,
+            image_url: imageUrls[0] || '',
+            image_urls: imageUrls.slice(1),
             video_url: null,
             slug,
             is_featured: featured,
@@ -1087,11 +1098,12 @@ function NewsForm() {
         );
       }
 
+      uploadedImagePaths.length = 0;
       setTitle('');
       setExcerpt('');
       setContent('');
       setSource('');
-      setImage(null);
+      setImages([]);
       setFeatured(false);
 
       setMessage({
@@ -1100,6 +1112,27 @@ function NewsForm() {
       });
     } catch (error) {
       console.error('NEWS ERROR:', error);
+
+      if (uploadedImagePaths.length) {
+        try {
+          const { error: cleanupError } =
+            await supabase.storage
+              .from(NEWS_IMAGE_BUCKET)
+              .remove(uploadedImagePaths);
+
+          if (cleanupError) {
+            console.error(
+              'NEWS IMAGE CLEANUP ERROR:',
+              cleanupError
+            );
+          }
+        } catch (cleanupError) {
+          console.error(
+            'NEWS IMAGE CLEANUP ERROR:',
+            cleanupError
+          );
+        }
+      }
 
       setMessage({
         status: 'error',
@@ -1160,56 +1193,88 @@ function NewsForm() {
 
       <div className="mb-6">
         <FieldLabel>
-          Əsas şəkil
+          Xəbər şəkilləri
         </FieldLabel>
 
         <FileDropZone
-          selected={image?.name}
+          selected={
+            images.length
+              ? `${images.length} şəkil seçilib`
+              : ''
+          }
+          multiple
           onSelect={(e) => {
-            const selected =
-              e.target.files?.[0] || null;
+            const selected = Array.from(
+              e.target.files || []
+            );
 
-            setImage(selected);
+            e.target.value = '';
+
+            if (selected.length > MAX_ARTICLE_IMAGES) {
+              setMessage({
+                status: 'error',
+                text: `Bir xəbərə maksimum ${MAX_ARTICLE_IMAGES} şəkil əlavə edə bilərsən.`,
+              });
+              return;
+            }
+
+            if (selected.some((file) => !file.type.startsWith('image/'))) {
+              setMessage({
+                status: 'error',
+                text: 'Yalnız şəkil faylları seçilə bilər.',
+              });
+              return;
+            }
+
+            setImages(selected);
             setMessage(null);
           }}
           accept="image/*"
           icon="📷"
           activeIcon="🖼️"
-          title="Şəkil seç"
+          title="Bir və ya bir neçə şəkil seç"
           hint={
-            image
-              ? 'Başqa şəkil seçmək üçün kliklə'
-              : 'Kompüterindən şəkil seç'
+            `Maksimum ${MAX_ARTICLE_IMAGES} şəkil. Birinci şəkil üz qabığı, qalanları xəbər daxilində görünəcək.`
           }
         />
       </div>
 
-      {image && (
-        <div
-          className="mb-6 border px-4 py-3 text-sm"
-          style={{
-            borderColor: c.line,
-            background: '#FAFAF8',
-          }}
-        >
-          <div className="font-semibold">
-            Seçilmiş şəkil
-          </div>
-
-          <div
-            className="text-xs mt-1"
-            style={{ color: c.muted }}
-          >
-            {image.name}
-          </div>
-
-          <div
-            className="text-xs mt-1"
-            style={{ color: c.muted }}
-          >
-            Ölçü:{' '}
-            {(image.size / 1024 / 1024).toFixed(2)} MB
-          </div>
+      {images.length > 0 && (
+        <div className="mb-6 grid gap-2 sm:grid-cols-2">
+          {images.map((image, index) => (
+            <div
+              key={`${image.name}-${image.lastModified}-${index}`}
+              className="flex items-center justify-between gap-3 border px-4 py-3 text-sm"
+              style={{
+                borderColor: c.line,
+                background: '#FAFAF8',
+              }}
+            >
+              <div className="min-w-0">
+                <div className="font-semibold">
+                  {index === 0 ? 'Üz qabığı' : `Şəkil ${index + 1}`}
+                </div>
+                <div
+                  className="truncate text-xs mt-1"
+                  style={{ color: c.muted }}
+                >
+                  {image.name} · {(image.size / 1024 / 1024).toFixed(2)} MB
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setImages((current) =>
+                    current.filter((_, imageIndex) => imageIndex !== index)
+                  )
+                }
+                className="shrink-0 text-xs font-semibold text-red-700"
+                aria-label={`${image.name} şəklini sil`}
+              >
+                Sil
+              </button>
+            </div>
+          ))}
         </div>
       )}
 
@@ -2150,7 +2215,7 @@ function ArticleManager({ type }) {
       let query = supabase
         .from('articles')
         .select(
-          'id,title,excerpt,content,category,source,image_url,video_url,slug,is_featured,views,created_at'
+          'id,title,excerpt,content,category,source,image_url,image_urls,video_url,slug,is_featured,views,created_at'
         )
         .order('created_at', {
           ascending: false,
@@ -2216,6 +2281,30 @@ function ArticleManager({ type }) {
         }
       }
 
+      for (const imageUrl of Array.isArray(item.image_urls)
+        ? item.image_urls
+        : []) {
+        const imagePath =
+          getStoragePathFromPublicUrl(
+            imageUrl,
+            NEWS_IMAGE_BUCKET
+          );
+
+        if (
+          imagePath &&
+          !filesToDelete.some(
+            (file) =>
+              file.bucket === NEWS_IMAGE_BUCKET &&
+              file.path === imagePath
+          )
+        ) {
+          filesToDelete.push({
+            bucket: NEWS_IMAGE_BUCKET,
+            path: imagePath,
+          });
+        }
+      }
+
       if (item.video_url) {
         const videoPath =
           getStoragePathFromPublicUrl(
@@ -2241,10 +2330,29 @@ function ArticleManager({ type }) {
         throw error;
       }
 
+      let storageCleanupFailed = false;
+
       for (const file of filesToDelete) {
-        await supabase.storage
-          .from(file.bucket)
-          .remove([file.path]);
+        try {
+          const { error: cleanupError } =
+            await supabase.storage
+              .from(file.bucket)
+              .remove([file.path]);
+
+          if (cleanupError) {
+            storageCleanupFailed = true;
+            console.error(
+              'ARTICLE STORAGE CLEANUP ERROR:',
+              cleanupError
+            );
+          }
+        } catch (cleanupError) {
+          storageCleanupFailed = true;
+          console.error(
+            'ARTICLE STORAGE CLEANUP ERROR:',
+            cleanupError
+          );
+        }
       }
 
       setItems((current) =>
@@ -2255,8 +2363,12 @@ function ArticleManager({ type }) {
       );
 
       setMessage({
-        status: 'success',
-        text: 'Paylaşım uğurla silindi.',
+        status: storageCleanupFailed
+          ? 'error'
+          : 'success',
+        text: storageCleanupFailed
+          ? 'Paylaşım silindi, amma bəzi media faylları storage-dan silinmədi.'
+          : 'Paylaşım uğurla silindi.',
       });
     } catch (error) {
       console.error(error);
@@ -2494,6 +2606,16 @@ function EditArticleModal({
   const [newFile, setNewFile] =
     useState(null);
 
+  const [galleryImages, setGalleryImages] =
+    useState(() =>
+      Array.isArray(item.image_urls)
+        ? item.image_urls
+        : []
+    );
+
+  const [newGalleryImages, setNewGalleryImages] =
+    useState([]);
+
   const [loading, setLoading] =
     useState(false);
 
@@ -2506,10 +2628,24 @@ function EditArticleModal({
     setLoading(true);
     setMessage(null);
 
+    const uploadedFiles = [];
+
     try {
       if (!title.trim()) {
         throw new Error(
           'Başlıq boş ola bilməz.'
+        );
+      }
+
+      if (
+        type === 'news' &&
+        (item.image_url || newFile ? 1 : 0) +
+          galleryImages.length +
+          newGalleryImages.length >
+          MAX_ARTICLE_IMAGES
+      ) {
+        throw new Error(
+          `Bir xəbərdə maksimum ${MAX_ARTICLE_IMAGES} şəkil ola bilər.`
         );
       }
 
@@ -2519,8 +2655,13 @@ function EditArticleModal({
       let videoUrl =
         item.video_url || '';
 
-      let oldFileToDelete = null;
-      let newBucket = null;
+      const filesToDelete = [];
+      const imageUrls =
+        type === 'news'
+          ? [...galleryImages]
+          : Array.isArray(item.image_urls)
+            ? [...item.image_urls]
+            : [];
 
       if (newFile) {
         const extension =
@@ -2535,7 +2676,7 @@ function EditArticleModal({
         const fileName =
           `${crypto.randomUUID()}.${extension}`;
 
-        newBucket =
+        const newBucket =
           type === 'video'
             ? VIDEO_BUCKET
             : NEWS_IMAGE_BUCKET;
@@ -2561,6 +2702,11 @@ function EditArticleModal({
           );
         }
 
+        uploadedFiles.push({
+          bucket: newBucket,
+          path: fileName,
+        });
+
         const { data } =
           supabase.storage
             .from(newBucket)
@@ -2578,27 +2724,89 @@ function EditArticleModal({
           videoUrl = data.publicUrl;
 
           if (item.video_url) {
-            oldFileToDelete = {
+            filesToDelete.push({
               bucket: VIDEO_BUCKET,
               path:
                 getStoragePathFromPublicUrl(
                   item.video_url,
                   VIDEO_BUCKET
                 ),
-            };
+            });
           }
         } else {
           imageUrl = data.publicUrl;
 
-          if (item.image_url) {
-            oldFileToDelete = {
+          if (
+            item.image_url &&
+            !galleryImages.includes(item.image_url)
+          ) {
+            filesToDelete.push({
               bucket: NEWS_IMAGE_BUCKET,
               path:
                 getStoragePathFromPublicUrl(
                   item.image_url,
                   NEWS_IMAGE_BUCKET
                 ),
-            };
+            });
+          }
+        }
+      }
+
+      if (type === 'news') {
+        for (const image of newGalleryImages) {
+          const extension =
+            image.name
+              .split('.')
+              .pop()
+              ?.toLowerCase() || 'jpg';
+          const fileName =
+            `${crypto.randomUUID()}.${extension}`;
+
+          const { error: uploadError } =
+            await supabase.storage
+              .from(NEWS_IMAGE_BUCKET)
+              .upload(fileName, image, {
+                cacheControl: '3600',
+                upsert: false,
+                contentType: image.type || undefined,
+              });
+
+          if (uploadError) {
+            throw new Error(
+              `Əlavə şəkil yüklənmədi: ${uploadError.message}`
+            );
+          }
+
+          uploadedFiles.push({
+            bucket: NEWS_IMAGE_BUCKET,
+            path: fileName,
+          });
+
+          const { data: publicUrlData } =
+            supabase.storage
+              .from(NEWS_IMAGE_BUCKET)
+              .getPublicUrl(fileName);
+
+          if (!publicUrlData?.publicUrl) {
+            throw new Error(
+              'Əlavə şəklin public linki alınmadı.'
+            );
+          }
+
+          imageUrls.push(publicUrlData.publicUrl);
+        }
+
+        for (const oldImageUrl of Array.isArray(item.image_urls)
+          ? item.image_urls
+          : []) {
+          if (!galleryImages.includes(oldImageUrl)) {
+            filesToDelete.push({
+              bucket: NEWS_IMAGE_BUCKET,
+              path: getStoragePathFromPublicUrl(
+                oldImageUrl,
+                NEWS_IMAGE_BUCKET
+              ),
+            });
           }
         }
       }
@@ -2609,23 +2817,29 @@ function EditArticleModal({
           '-' +
           Date.now();
 
+      const updateValues = {
+        title: title.trim(),
+        excerpt: excerpt.trim(),
+        content: content.trim(),
+        category,
+        source: source.trim(),
+        image_url: imageUrl,
+        video_url: videoUrl || null,
+        slug,
+        is_featured:
+          type === 'news'
+            ? featured
+            : false,
+      };
+
+      if (type === 'news') {
+        updateValues.image_urls = imageUrls;
+      }
+
       const { data, error } =
         await supabase
           .from('articles')
-          .update({
-            title: title.trim(),
-            excerpt: excerpt.trim(),
-            content: content.trim(),
-            category,
-            source: source.trim(),
-            image_url: imageUrl,
-            video_url: videoUrl || null,
-            slug,
-            is_featured:
-              type === 'news'
-                ? featured
-                : false,
-          })
+          .update(updateValues)
           .eq('id', item.id)
           .select()
           .single();
@@ -2634,20 +2848,62 @@ function EditArticleModal({
         throw error;
       }
 
-      if (
-        oldFileToDelete?.path
-      ) {
-        await supabase.storage
-          .from(
-            oldFileToDelete.bucket
-          )
-          .remove([
-            oldFileToDelete.path,
-          ]);
+      uploadedFiles.length = 0;
+
+      const uniqueFilesToDelete = filesToDelete.filter(
+        (file, index, files) =>
+          file.path &&
+          files.findIndex(
+            (candidate) =>
+              candidate.bucket === file.bucket &&
+              candidate.path === file.path
+          ) === index
+      );
+
+      for (const file of uniqueFilesToDelete) {
+        try {
+          const { error: cleanupError } =
+            await supabase.storage
+              .from(file.bucket)
+              .remove([file.path]);
+
+          if (cleanupError) {
+            console.error(
+              'OLD ARTICLE FILE CLEANUP ERROR:',
+              cleanupError
+            );
+          }
+        } catch (cleanupError) {
+          console.error(
+            'OLD ARTICLE FILE CLEANUP ERROR:',
+            cleanupError
+          );
+        }
       }
 
       onSaved(data);
     } catch (error) {
+      for (const file of uploadedFiles) {
+        try {
+          const { error: cleanupError } =
+            await supabase.storage
+              .from(file.bucket)
+              .remove([file.path]);
+
+          if (cleanupError) {
+            console.error(
+              'NEW ARTICLE FILE CLEANUP ERROR:',
+              cleanupError
+            );
+          }
+        } catch (cleanupError) {
+          console.error(
+            'NEW ARTICLE FILE CLEANUP ERROR:',
+            cleanupError
+          );
+        }
+      }
+
       console.error(
         'EDIT ERROR:',
         error
@@ -2851,6 +3107,125 @@ function EditArticleModal({
                 )}
               </div>
             )}
+
+          {type === 'news' && (
+            <div className="mb-6">
+              <FieldLabel>
+                Əlavə xəbər şəkilləri
+              </FieldLabel>
+
+              <FileDropZone
+                selected={
+                  newGalleryImages.length
+                    ? `${newGalleryImages.length} yeni şəkil seçilib`
+                    : ''
+                }
+                multiple
+                onSelect={(e) => {
+                  const selected = Array.from(
+                    e.target.files || []
+                  );
+                  e.target.value = '';
+
+                  if (
+                    selected.some(
+                      (file) => !file.type.startsWith('image/')
+                    )
+                  ) {
+                    setMessage({
+                      status: 'error',
+                      text: 'Yalnız şəkil faylları seçilə bilər.',
+                    });
+                    return;
+                  }
+
+                  const coverCount =
+                    item.image_url || newFile ? 1 : 0;
+
+                  if (
+                    coverCount +
+                      galleryImages.length +
+                      selected.length >
+                    MAX_ARTICLE_IMAGES
+                  ) {
+                    setMessage({
+                      status: 'error',
+                      text: `Bir xəbərdə maksimum ${MAX_ARTICLE_IMAGES} şəkil ola bilər. Mövcud şəkillərdən bir neçəsini sil və ya daha az şəkil seç.`,
+                    });
+                    return;
+                  }
+
+                  setNewGalleryImages(selected);
+                  setMessage(null);
+                }}
+                accept="image/*"
+                icon="📷"
+                activeIcon="🖼️"
+                title="Əlavə şəkillər seç"
+                hint={`Ümumi say ${MAX_ARTICLE_IMAGES} şəkli keçməməlidir.`}
+              />
+
+              {(galleryImages.length > 0 ||
+                newGalleryImages.length > 0) && (
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {galleryImages.map((imageUrl, index) => (
+                    <div
+                      key={`${imageUrl}-${index}`}
+                      className="overflow-hidden border"
+                      style={{ borderColor: c.line }}
+                    >
+                      <img
+                        src={imageUrl}
+                        alt={`${item.title} əlavə foto ${index + 1}`}
+                        className="h-28 w-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setGalleryImages((current) =>
+                            current.filter(
+                              (_, imageIndex) => imageIndex !== index
+                            )
+                          )
+                        }
+                        className="w-full px-2 py-2 text-xs font-semibold text-red-700"
+                      >
+                        Mövcud şəkli sil
+                      </button>
+                    </div>
+                  ))}
+
+                  {newGalleryImages.map((image, index) => (
+                    <div
+                      key={`${image.name}-${image.lastModified}-${index}`}
+                      className="flex min-h-28 flex-col justify-between border p-3 text-xs"
+                      style={{
+                        borderColor: c.line,
+                        background: '#FAFAF8',
+                      }}
+                    >
+                      <span className="break-all">
+                        Yeni: {image.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setNewGalleryImages((current) =>
+                            current.filter(
+                              (_, imageIndex) => imageIndex !== index
+                            )
+                          )
+                        }
+                        className="mt-2 text-left font-semibold text-red-700"
+                      >
+                        Seçilmiş şəkli sil
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           <Banner
             status={message?.status}

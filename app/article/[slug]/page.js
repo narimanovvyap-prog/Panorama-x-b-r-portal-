@@ -353,6 +353,29 @@ export default async function ArticlePage({ params }) {
           }}
         />
 
+        {Array.isArray(article.image_urls) &&
+          article.image_urls.length > 0 && (
+            <section
+              className="mt-9"
+              aria-label="Xəbərin əlavə şəkilləri"
+            >
+              <h2 className="mb-4 text-xl font-bold text-gray-950">
+                Xəbərdən fotolar
+              </h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {article.image_urls.map((imageUrl, index) => (
+                  <img
+                    key={`${imageUrl}-${index}`}
+                    src={imageUrl}
+                    alt={`${article.title} — foto ${index + 2}`}
+                    loading="lazy"
+                    className="h-auto w-full rounded-xl border border-gray-100 bg-gray-100 object-contain"
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+
         {/* ==========================================
             PAYLAŞ
         ========================================== */}

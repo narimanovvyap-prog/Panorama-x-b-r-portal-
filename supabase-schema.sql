@@ -14,6 +14,7 @@ create table if not exists articles (
   category text not null,
   source text,
   image_url text,
+  image_urls text[] not null default '{}'::text[],
   video_url text,
   is_featured boolean not null default false,
   is_breaking boolean not null default false,
@@ -29,6 +30,7 @@ create index if not exists articles_views_idx on articles (views desc);
 -- Mövcud layihələrdə cədvəl artıq yaradılıbsa video sütununu əlavə et.
 alter table articles add column if not exists video_url text;
 alter table articles add column if not exists is_breaking boolean not null default false;
+alter table articles add column if not exists image_urls text[] not null default '{}'::text[];
 
 create table if not exists advertisements (
   id uuid primary key default gen_random_uuid(),
