@@ -53,7 +53,7 @@ export default function HeroSlider({ articles = [] }) {
   }
 
   return (
-    <div className="relative group h-[240px] sm:h-[290px] lg:h-[340px] overflow-hidden bg-[#111827]">
+    <div className="relative group h-[390px] sm:h-[450px] lg:h-[520px] overflow-hidden bg-[#111827]">
 
       {/* ƏSAS ŞƏKİL VƏ XƏBƏR */}
 
@@ -99,7 +99,7 @@ export default function HeroSlider({ articles = [] }) {
         {/* XƏBƏR MƏTNİ */}
 
         <div
-          className={`absolute left-0 right-0 bottom-0 px-5 pb-7 pt-20 sm:px-7 sm:pb-8 md:px-9 md:pb-10 transition-all duration-500 ${
+          className={`absolute left-0 right-0 bottom-0 px-5 pb-7 pt-20 sm:px-7 sm:pb-8 md:px-9 md:pb-8 transition-all duration-500 ${
             isChanging
               ? 'opacity-0 translate-y-3'
               : 'opacity-100 translate-y-0'
@@ -113,12 +113,12 @@ export default function HeroSlider({ articles = [] }) {
             </div>
           )}
 
-          <h1 className="max-w-4xl text-[25px] sm:text-[31px] md:text-[40px] lg:text-[46px] font-bold leading-[1.1] tracking-[-0.02em] text-white">
+          <h1 className="max-w-4xl text-[22px] sm:text-[26px] md:text-[32px] lg:text-[36px] font-bold leading-[1.15] tracking-[-0.02em] text-white">
             {article.title}
           </h1>
 
           {article.excerpt && (
-            <p className="mt-3 max-w-2xl text-[13px] sm:text-sm md:text-base leading-relaxed text-white/75 line-clamp-2">
+            <p className="mt-2 max-w-2xl text-xs sm:text-[13px] md:text-sm leading-relaxed text-white/75 line-clamp-2">
               {article.excerpt}
             </p>
           )}

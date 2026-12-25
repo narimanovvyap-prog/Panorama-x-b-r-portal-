@@ -401,7 +401,27 @@ export default async function HomePage() {
     return items;
   };
 
-  const gündəmNews = categoryNews('gundem', 12);
+  const gündəmNews = categoryNews('gundem', 8);
+  const gündəmIds = new Set(
+    gündəmNews.map((article) => article.id)
+  );
+  const unusedNews = nonVideo.filter(
+    (article) => !displayedArticleIds.has(article.id)
+  );
+  const remainingNews = nonVideo.filter(
+    (article) => !gündəmIds.has(article.id)
+  );
+  const gündəmFill = [
+    ...unusedNews,
+    ...remainingNews.filter(
+      (article) => !unusedNews.some((unused) => unused.id === article.id)
+    ),
+  ].slice(0, 8 - gündəmNews.length);
+
+  gündəmFill.forEach((article) => {
+    displayedArticleIds.add(article.id);
+    gündəmNews.push(article);
+  });
 
   /* =======================================================
      AKTİV REKLAM

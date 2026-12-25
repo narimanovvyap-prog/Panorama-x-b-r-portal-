@@ -6,7 +6,7 @@ import { CATEGORIES, categoryName, categoryColor } from '@/lib/categories';
 export const revalidate = 0;
 
 async function getData(category) {
-  const { data: articles, error } = await supabase
+  const { data: categoryArticles, error } = await supabase
     .from('articles')
     .select('*')
     .eq('category', category)
@@ -14,6 +14,22 @@ async function getData(category) {
 
   if (error) {
     console.error('Xəbərlər xətası:', error);
+  }
+
+  let articles = categoryArticles || [];
+
+  if (!error && category === 'gundem' && articles.length === 0) {
+    const { data: latestArticles, error: latestError } = await supabase
+      .from('articles')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(80);
+
+    if (latestError) {
+      console.error('Gündəm xəbərləri yüklənmədi:', latestError);
+    } else {
+      articles = latestArticles || [];
+    }
   }
 
   const { data: advertisements, error: adsError } = await supabase
@@ -39,7 +55,7 @@ async function getData(category) {
   });
 
   return {
-    articles: articles || [],
+    articles,
     advertisements: activeAdvertisements,
   };
 }
