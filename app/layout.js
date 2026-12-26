@@ -11,12 +11,12 @@ export const metadata = {
   metadataBase: new URL('https://panoramaxeber.info.az'),
 
   title: {
-    default: 'PANORAMA — Xəbər Portalı',
+    default: 'Azərbaycan xəbərləri və son xəbərlər | PANORAMA',
     template: '%s | PANORAMA XƏBƏR',
   },
 
   description:
-    'PANORAMA — Azərbaycandan və dünyadan ən son xəbərlər, gündəm, siyasət, iqtisadiyyat, cəmiyyət, dünya və idman xəbərləri.',
+    'Azərbaycandan və dünyadan son xəbərlər, gündəm, siyasət, iqtisadiyyat, cəmiyyət, dünya və idman xəbərlərini PANORAMA Xəbər Portalında izləyin.',
 
   applicationName: 'PANORAMA',
 
@@ -43,12 +43,8 @@ export const metadata = {
   creator: 'PANORAMA Xəbər Portalı',
   publisher: 'PANORAMA Xəbər Portalı',
 
-  alternates: {
-    canonical: '/',
-  },
-
   openGraph: {
-    title: 'PANORAMA — Xəbər Portalı',
+    title: 'Azərbaycan xəbərləri və son xəbərlər | PANORAMA',
     description:
       'Azərbaycandan və dünyadan ən son xəbərləri PANORAMA-da izləyin.',
     url: '/',
@@ -104,12 +100,57 @@ async function getLatestNews() {
 
 export default async function RootLayout({ children }) {
   const latestNews = await getLatestNews();
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'NewsMediaOrganization',
+        '@id': 'https://panoramaxeber.info.az/#organization',
+        name: 'PANORAMA Xəbər Portalı',
+        url: 'https://panoramaxeber.info.az/',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://panoramaxeber.info.az/panorama-logo.png',
+        },
+        email: 'panoramaxeber@gmail.com',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Bakı',
+          addressCountry: 'AZ',
+        },
+        sameAs: [
+          'https://www.instagram.com/panoramaxeber',
+          'https://www.facebook.com/profile.php?id=61594450214117',
+          'https://t.me/panoramaxeberinfoaz',
+          'https://x.com/panoramaxeber',
+          'https://www.tiktok.com/@panoramaxeber',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://panoramaxeber.info.az/#website',
+        url: 'https://panoramaxeber.info.az/',
+        name: 'PANORAMA Xəbər Portalı',
+        inLanguage: 'az',
+        publisher: {
+          '@id': 'https://panoramaxeber.info.az/#organization',
+        },
+      },
+    ],
+  };
 
   return (
     <html
       lang="az"
     >
       <body className="font-sans bg-bg text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
+
         <Header />
 
         {latestNews.length > 0 && (

@@ -3,6 +3,14 @@ import ArticleCard from '@/components/ArticleCard';
 
 export const revalidate = 0;
 
+export const metadata = {
+  title: 'Xəbər axtarışı',
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
 export default async function SearchPage({ searchParams }) {
   const q = searchParams?.q?.trim() || '';
   let articles = [];

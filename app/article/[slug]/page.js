@@ -32,6 +32,11 @@ export async function generateMetadata({ params }) {
     article.excerpt ||
     article.content?.replace(/<[^>]*>/g, '').slice(0, 200) ||
     'PANORAMA XƏBƏR — gündəlik xəbərlər';
+  const cleanDescription = description
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 200);
 
   const image = article.image_url
     ? article.image_url.startsWith('http')
@@ -43,10 +48,10 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${title} | PANORAMA XƏBƏR`,
-    description,
+    description: cleanDescription,
 
     alternates: {
-      canonical: url,
+      canonical: `/article/${article.slug}`,
     },
 
     openGraph: {
@@ -104,6 +109,46 @@ export default async function ArticlePage({ params }) {
   // ==========================================
 
   const cleanContent = article.content || '';
+  const articleUrl =
+    `https://panoramaxeber.info.az/article/${article.slug}`;
+  const articleImages = [
+    article.image_url,
+    ...(Array.isArray(article.image_urls) ? article.image_urls : []),
+  ].filter(Boolean);
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    headline: article.title.slice(0, 110),
+    description: (article.excerpt || cleanContent)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 200),
+    ...(articleImages.length > 0 ? { image: articleImages } : {}),
+    datePublished: article.created_at,
+    dateModified: article.created_at,
+    author: {
+      '@type': 'Organization',
+      name: 'PANORAMA Xəbər Portalı',
+      url: 'https://panoramaxeber.info.az/',
+    },
+    publisher: {
+      '@type': 'NewsMediaOrganization',
+      name: 'PANORAMA Xəbər Portalı',
+      url: 'https://panoramaxeber.info.az/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://panoramaxeber.info.az/panorama-logo.png',
+      },
+    },
+    articleSection: categoryName(article.category),
+    inLanguage: 'az',
+    isAccessibleForFree: true,
+  };
 
   // ==========================================
   // TARİX VƏ SAAT
@@ -132,9 +177,6 @@ export default async function ArticlePage({ params }) {
   // PAYLAŞIM LİNKLƏRİ
   // ==========================================
 
-  const articleUrl =
-    `https://panoramaxeber.info.az/article/${article.slug}`;
-
   const encodedUrl = encodeURIComponent(articleUrl);
 
   const encodedTitle = encodeURIComponent(
@@ -151,6 +193,12 @@ export default async function ArticlePage({ params }) {
 
   return (
     <main className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
+      />
 
       <article className="max-w-5xl mx-auto px-4 py-8 md:py-12">
 

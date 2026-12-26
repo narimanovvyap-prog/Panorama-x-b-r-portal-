@@ -3,6 +3,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Haqqımızda — PANORAMA',
   description: 'PANORAMA Xəbər Portalı haqqında',
+  alternates: {
+    canonical: '/haqqimizda',
+  },
 };
 
 export default function HaqqimizdaPage() {

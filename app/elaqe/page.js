@@ -1,6 +1,9 @@
 export const metadata = {
   title: 'Əlaqə — PANORAMA',
   description: 'PANORAMA Xəbər Portalı ilə əlaqə',
+  alternates: {
+    canonical: '/elaqe',
+  },
 };
 
 export default function ElaqePage() {

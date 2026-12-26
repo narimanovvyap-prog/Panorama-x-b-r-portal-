@@ -2,8 +2,33 @@ import { supabase } from '@/lib/supabaseClient';
 import Link from 'next/link';
 import ArticleCard from '@/components/ArticleCard';
 import { CATEGORIES, categoryName, categoryColor } from '@/lib/categories';
+import { notFound } from 'next/navigation';
 
 export const revalidate = 0;
+
+export async function generateMetadata({ params }) {
+  const category = CATEGORIES.find(
+    (item) => item.slug === params.category
+  );
+
+  if (!category) {
+    return {
+      title: 'Bölmə tapılmadı',
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  return {
+    title: `${category.name} xəbərləri`,
+    description: `Azərbaycandan və dünyadan ən son ${category.name.toLowerCase()} xəbərlərini PANORAMA Xəbər Portalında izləyin.`,
+    alternates: {
+      canonical: `/${category.slug}`,
+    },
+  };
+}
 
 async function getData(category) {
   const { data: categoryArticles, error } = await supabase
@@ -67,17 +92,7 @@ export default async function CategoryPage({ params }) {
   );
 
   if (!categoryExists) {
-    return (
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
-        <h1 className="text-2xl font-bold">Bölmə tapılmadı</h1>
-        <Link
-          href="/"
-          className="inline-block mt-4 text-sm font-semibold text-blue hover:underline"
-        >
-          Ana səhifəyə qayıt
-        </Link>
-      </main>
-    );
+    notFound();
   }
 
   const { articles, advertisements } = await getData(category);

@@ -6,10 +6,21 @@ export const revalidate = 0;
 
 const PAGE_SIZE = 24;
 
-export const metadata = {
-  title: 'Bütün xəbərlər',
-  description: 'PANORAMA XƏBƏR portalının bütün son xəbərləri.',
-};
+export async function generateMetadata({ searchParams }) {
+  const requestedPage = Number.parseInt(searchParams?.page || '1', 10);
+  const page =
+    Number.isFinite(requestedPage) && requestedPage > 1
+      ? requestedPage
+      : 1;
+
+  return {
+    title: page > 1 ? `Bütün xəbərlər — səhifə ${page}` : 'Bütün xəbərlər',
+    description: 'PANORAMA XƏBƏR portalının bütün son xəbərləri.',
+    alternates: {
+      canonical: page > 1 ? `/xeberler?page=${page}` : '/xeberler',
+    },
+  };
+}
 
 export default async function AllNewsPage({ searchParams }) {
   const requestedPage = Number.parseInt(searchParams?.page || '1', 10);

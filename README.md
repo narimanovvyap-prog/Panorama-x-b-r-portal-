@@ -105,6 +105,15 @@ Sonra brauzerdə `http://localhost:3000` aç. `/admin` ünvanından daxil ol və
 - E-poçt bildirişi yalnız icazəli admin hesabına 15 dəqiqə ərzində 3 ardıcıl uğursuz girişdən sonra göndərilir; uğurlu giriş sayğacı sıfırlayır. Şifrələr saxlanılmır. Resend-də göndərən domenini təsdiqlə və env dəyişənlərindən sonra Vercel-i yenidən deploy et.
 - Supabase Authentication sazlamalarında ictimai qeydiyyatı söndürmək tövsiyə olunur.
 
+## Google axtarışı və indekslənmə
+
+- Saytın `robots.txt` və `sitemap.xml` faylları avtomatik yaradılır. Sitemap xəbərləri, kateqoriyaları və şəkil keçidlərini ehtiva edir.
+- Google Search Console-da `panoramaxeber.info.az` üçün **Domain** property əlavə et və Google-un verdiyi DNS TXT qeydini domenin DNS idarəetmə panelində yerləşdirərək təsdiqlə.
+- Search Console-un **Sitemaps** bölməsinə `https://panoramaxeber.info.az/sitemap.xml` ünvanını daxil et.
+- Əsas səhifəni və vacib xəbər səhifələrini **URL Inspection** vasitəsilə yoxlayıb indekslənmə istə; nəticə dərhal görünməyə bilər.
+- Xəbər səhifələrində Google-un məzmunu başa düşməsinə kömək edən `NewsArticle` strukturlaşdırılmış məlumatı var.
+- Sitemap və strukturlaşdırılmış məlumat indekslənməni asanlaşdırır, amma Google-da konkret mövqeyə və ya birinci yerə zəmanət vermir. Sıralama üçün faydalı, orijinal və dəqiq məzmun, müəllif/mənbə məlumatları və saytın etibarlılığı da vacibdir.
+
 ## Sayt necə işləyir?
 
 - **Admin panel** (`/admin`): daxil ol, xəbər əlavə et/redaktə et/sil, bir xəbərə 10-a qədər şəkil və ya video yüklə, "Baş xəbər" işarələ. Xəbərdə ilk şəkil üz qabığı, qalanları məqalə mətnindən sonra göstərilir.
