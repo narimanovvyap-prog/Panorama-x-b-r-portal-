@@ -142,7 +142,7 @@ export default async function ArticlePage({ params }) {
       url: 'https://panoramaxeber.info.az/',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://panoramaxeber.info.az/panorama-logo.png',
+        url: 'https://panoramaxeber.info.az/icon.png',
       },
     },
     articleSection: categoryName(article.category),

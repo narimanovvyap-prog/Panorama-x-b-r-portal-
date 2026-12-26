@@ -20,6 +20,11 @@ export const metadata = {
 
   applicationName: 'PANORAMA',
 
+  icons: {
+    icon: '/icon.png',
+    apple: '/icon.png',
+  },
+
   keywords: [
     'Panorama',
     'Panorama Xəbər',
@@ -114,7 +119,7 @@ export default async function RootLayout({ children }) {
         url: 'https://panoramaxeber.info.az/',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://panoramaxeber.info.az/panorama-logo.png',
+          url: 'https://panoramaxeber.info.az/icon.png',
         },
         email: 'panoramaxeber@gmail.com',
         address: {
