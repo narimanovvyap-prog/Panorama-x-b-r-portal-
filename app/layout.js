@@ -43,6 +43,10 @@ export const metadata = {
   creator: 'PANORAMA Xəbər Portalı',
   publisher: 'PANORAMA Xəbər Portalı',
 
+  verification: {
+    google: '63baN68_Mg0spahInFT7dUsk_pUNCdm0fCrtW8Te0zM',
+  },
+
   openGraph: {
     title: 'Azərbaycan xəbərləri və son xəbərlər | PANORAMA',
     description:
