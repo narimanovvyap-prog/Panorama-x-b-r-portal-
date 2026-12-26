@@ -3,6 +3,7 @@ import { CATEGORIES } from '@/lib/categories';
 
 const SITE_URL = 'https://panoramaxeber.info.az';
 const PAGE_SIZE = 1000;
+const MAX_SITEMAP_URL_LENGTH = 2048;
 
 export const revalidate = 3600;
 
@@ -48,8 +49,18 @@ export default async function sitemap() {
     }
 
     for (const article of articles || []) {
+      const articleUrl = `${SITE_URL}/article/${article.slug}`;
+
+      if (articleUrl.length > MAX_SITEMAP_URL_LENGTH) {
+        console.warn(
+          'Sitemap URL is too long; article omitted:',
+          article.slug.length
+        );
+        continue;
+      }
+
       sitemapEntries.push({
-        url: `${SITE_URL}/article/${article.slug}`,
+        url: articleUrl,
         lastModified: article.created_at,
         changeFrequency: 'weekly',
         priority: 0.7,

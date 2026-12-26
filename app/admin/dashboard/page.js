@@ -4902,5 +4902,11 @@ function slugify(text) {
     )
     .replace(
       /^-+|-+$/g,
-      '');
+      ''
+    )
+    .slice(0, 160)
+    .replace(
+      /-+$/,
+      ''
+    );
 }
