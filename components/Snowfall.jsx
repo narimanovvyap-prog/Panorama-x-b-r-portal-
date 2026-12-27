@@ -1,25 +1,19 @@
-const FLAKES = [
-  { left: '4%', size: 10, duration: 17, delay: 2 },
-  { left: '10%', size: 8, duration: 19, delay: 8 },
-  { left: '17%', size: 12, duration: 21, delay: 13 },
-  { left: '23%', size: 9, duration: 16, delay: 5 },
-  { left: '29%', size: 11, duration: 22, delay: 11 },
-  { left: '35%', size: 8, duration: 18, delay: 3 },
-  { left: '42%', size: 10, duration: 20, delay: 15 },
-  { left: '48%', size: 12, duration: 17, delay: 7 },
-  { left: '55%', size: 9, duration: 21, delay: 12 },
-  { left: '61%', size: 8, duration: 15, delay: 4 },
-  { left: '68%', size: 11, duration: 19, delay: 16 },
-  { left: '74%', size: 9, duration: 22, delay: 6 },
-  { left: '81%', size: 12, duration: 18, delay: 10 },
-  { left: '87%', size: 8, duration: 20, delay: 1 },
-  { left: '94%', size: 10, duration: 16, delay: 14 },
-  { left: '98%', size: 9, duration: 21, delay: 8 },
-];
+const FLAKES = Array.from({ length: 44 }, (_, index) => ({
+  left: `${(index * 37 + 7) % 100}%`,
+  size: 5 + ((index * 7) % 10),
+  duration: 13 + ((index * 5) % 12),
+  delay: (index * 3) % 24,
+  drift: 12 + ((index * 11) % 42),
+  symbol: index % 7 === 0 ? '❅' : index % 5 === 0 ? '•' : '❄',
+  opacity: 0.28 + ((index * 3) % 5) * 0.08,
+  blur: index % 9 === 0 ? 1 : 0,
+}));
 
 export default function Snowfall() {
   return (
     <div className="snowfall" aria-hidden="true">
+      <div className="snowfall__glow snowfall__glow--left" />
+      <div className="snowfall__glow snowfall__glow--right" />
       {FLAKES.map((flake, index) => (
         <span
           key={index}
@@ -29,9 +23,12 @@ export default function Snowfall() {
             fontSize: `${flake.size}px`,
             animationDuration: `${flake.duration}s`,
             animationDelay: `-${flake.delay}s`,
+            '--flake-drift': `${flake.drift}px`,
+            '--flake-opacity': flake.opacity,
+            filter: flake.blur ? 'blur(1px)' : 'none',
           }}
         >
-          ❄
+          {flake.symbol}
         </span>
       ))}
     </div>

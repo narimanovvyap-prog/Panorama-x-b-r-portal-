@@ -34,25 +34,65 @@ body {
   pointer-events: none;
 }
 
+.snowfall__glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(183, 211, 235, 0.16) 0, rgba(183, 211, 235, 0) 68%);
+  filter: blur(8px);
+  animation: snowfall-glow 12s ease-in-out infinite alternate;
+}
+
+.snowfall__glow--left {
+  left: -180px;
+  top: 22%;
+}
+
+.snowfall__glow--right {
+  right: -180px;
+  bottom: 8%;
+  animation-delay: -6s;
+}
+
 .snowfall__flake {
   position: absolute;
   top: -1rem;
   color: #7191b0;
-  opacity: 0.65;
+  opacity: var(--flake-opacity, 0.55);
   line-height: 1;
   user-select: none;
   animation-name: snowfall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
+  text-shadow: 0 0 8px rgba(158, 192, 220, 0.55);
 }
 
 @keyframes snowfall {
   from {
-    transform: translate3d(0, -3vh, 0) rotate(0deg);
+    transform: translate3d(0, -3vh, 0) rotate(0deg) scale(0.9);
+  }
+
+  35% {
+    transform: translate3d(calc(var(--flake-drift, 18px) * 0.55), 38vh, 0) rotate(160deg) scale(1);
+  }
+
+  68% {
+    transform: translate3d(calc(var(--flake-drift, 18px) * -0.35), 74vh, 0) rotate(250deg) scale(1.08);
   }
 
   to {
-    transform: translate3d(18px, 110vh, 0) rotate(360deg);
+    transform: translate3d(var(--flake-drift, 18px), 110vh, 0) rotate(360deg) scale(0.92);
+  }
+}
+
+@keyframes snowfall-glow {
+  from {
+    transform: translate3d(-20px, 10px, 0) scale(0.85);
+  }
+
+  to {
+    transform: translate3d(38px, -28px, 0) scale(1.12);
   }
 }
 
@@ -205,6 +245,15 @@ button {
    ========================================= */
 
 @media (max-width: 640px) {
+  .snowfall__glow {
+    width: 220px;
+    height: 220px;
+  }
+
+  .snowfall__flake:nth-of-type(3n) {
+    display: none;
+  }
+
   .group:hover,
   .group.relative:hover,
   aside a:hover {
