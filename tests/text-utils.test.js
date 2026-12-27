@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSlug } from '../lib/slug.js';
-import { normalizeSearchQuery } from '../lib/search.js';
+import { normalizeSearchQuery, escapePostgrestPattern } from '../lib/search.js';
 import { sanitizeArticleHtml } from '../lib/sanitizeArticleHtml.js';
 
 test('createSlug creates an ASCII lowercase slug', () => {
@@ -17,6 +17,10 @@ test('createSlug removes unsafe characters and limits length', () => {
 test('normalizeSearchQuery trims and limits input', () => {
   assert.equal(normalizeSearchQuery('  Bakı   xəbərləri  '), 'Bakı xəbərləri');
   assert.equal(normalizeSearchQuery(`a`.repeat(150)).length, 100);
+});
+
+test('escapePostgrestPattern escapes wildcard characters', () => {
+  assert.equal(escapePostgrestPattern('Aydan_Əliyeva*'), 'Aydan\\_Əliyeva\\*');
 });
 
 test('sanitizeArticleHtml removes scripts and event handlers', () => {

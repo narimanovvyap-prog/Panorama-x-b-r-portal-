@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabaseClient';
 import ArticleCard from '@/components/ArticleCard';
 import { normalizeSearchQuery } from '@/lib/search';
+import { escapePostgrestPattern } from '@/lib/search';
 
 export const revalidate = 0;
 
@@ -18,10 +19,26 @@ export default async function SearchPage({ searchParams }) {
   let articles = [];
 
   if (q) {
-    const { data, error } = await supabase.rpc('search_articles', {
+    let { data, error } = await supabase.rpc('search_articles', {
       search_term: q,
       result_limit: 100,
     });
+
+    if (error) {
+      const escapedQuery = escapePostgrestPattern(q);
+      const fallback = await supabase
+        .from('articles')
+        .select('*')
+        .or(
+          `title.ilike.%${escapedQuery}%,excerpt.ilike.%${escapedQuery}%,content.ilike.%${escapedQuery}%,source.ilike.%${escapedQuery}%`,
+        )
+        .order('created_at', { ascending: false })
+        .limit(100);
+
+      data = fallback.data;
+      error = fallback.error;
+    }
+
     if (error) {
       console.error('Axtarış xətası:', error);
     }

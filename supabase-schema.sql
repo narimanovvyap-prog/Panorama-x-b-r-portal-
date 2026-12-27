@@ -112,7 +112,15 @@ create index if not exists advertisements_active_idx
 
 -- 2) Axtarış üçün tam mətn indeksi
 create index if not exists articles_search_idx on articles
-  using gin (to_tsvector('simple', title || ' ' || coalesce(excerpt,'') || ' ' || content));
+  using gin (
+    to_tsvector(
+      'simple',
+      title || ' ' ||
+      coalesce(excerpt, '') || ' ' ||
+      coalesce(source, '') || ' ' ||
+      content
+    )
+  );
 
 -- 3) updated_at avtomatik yenilənsin
 create or replace function set_updated_at()
@@ -164,6 +172,7 @@ as $$
     'simple',
     coalesce(articles.title, '') || ' ' ||
     coalesce(articles.excerpt, '') || ' ' ||
+    coalesce(articles.source, '') || ' ' ||
     coalesce(articles.content, '')
   ) @@ plainto_tsquery('simple', coalesce(search_term, ''))
   order by ts_rank(
@@ -171,6 +180,7 @@ as $$
       'simple',
       coalesce(articles.title, '') || ' ' ||
       coalesce(articles.excerpt, '') || ' ' ||
+      coalesce(articles.source, '') || ' ' ||
       coalesce(articles.content, '')
     ),
     plainto_tsquery('simple', coalesce(search_term, ''))
