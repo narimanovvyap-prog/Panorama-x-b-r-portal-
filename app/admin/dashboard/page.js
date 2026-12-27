@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 import { CATEGORIES } from '@/lib/categories';
+import { createSlug } from '@/lib/slug';
+import { sanitizeArticleHtml } from '@/lib/sanitizeArticleHtml';
 
 /* =========================================================
    SUPABASE STORAGE BUCKETS
@@ -1073,7 +1075,7 @@ function NewsForm() {
       }
 
       const slug =
-        slugify(title) + '-' + Date.now();
+        `${createSlug(title)}-${Date.now()}`;
 
       const { error: insertError } =
         await supabase
@@ -1081,7 +1083,7 @@ function NewsForm() {
           .insert({
             title: title.trim(),
             excerpt: excerpt.trim(),
-            content: content.trim(),
+            content: sanitizeArticleHtml(content),
             category,
             source: source.trim(),
             image_url: imageUrls[0] || '',
@@ -2813,14 +2815,12 @@ function EditArticleModal({
 
       const slug =
         item.slug ||
-        slugify(title) +
-          '-' +
-          Date.now();
+        `${createSlug(title)}-${Date.now()}`;
 
       const updateValues = {
         title: title.trim(),
         excerpt: excerpt.trim(),
-        content: content.trim(),
+        content: sanitizeArticleHtml(content),
         category,
         source: source.trim(),
         image_url: imageUrl,

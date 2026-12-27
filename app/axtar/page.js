@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabaseClient';
 import ArticleCard from '@/components/ArticleCard';
+import { normalizeSearchQuery } from '@/lib/search';
 
 export const revalidate = 0;
 
@@ -12,15 +13,18 @@ export const metadata = {
 };
 
 export default async function SearchPage({ searchParams }) {
-  const q = searchParams?.q?.trim() || '';
+  const params = await searchParams;
+  const q = normalizeSearchQuery(params?.q);
   let articles = [];
 
   if (q) {
-    const { data } = await supabase
-      .from('articles')
-      .select('*')
-      .or(`title.ilike.%${q}%,excerpt.ilike.%${q}%,content.ilike.%${q}%`)
-      .order('created_at', { ascending: false });
+    const { data, error } = await supabase.rpc('search_articles', {
+      search_term: q,
+      result_limit: 100,
+    });
+    if (error) {
+      console.error('Axtarış xətası:', error);
+    }
     articles = data || [];
   }
 

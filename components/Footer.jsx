@@ -382,7 +382,7 @@ export default function Footer() {
               <p className="text-sm text-gray-400">
 
                 <span className="font-semibold text-gray-300">
-                  Baş redaktor:
+                  Təsisçi və baş redaktor:
                 </span>{' '}
 
                 Aydan Əliyeva

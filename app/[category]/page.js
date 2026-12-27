@@ -4,11 +4,12 @@ import ArticleCard from '@/components/ArticleCard';
 import { CATEGORIES, categoryName, categoryColor } from '@/lib/categories';
 import { notFound } from 'next/navigation';
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
+  const { category: categoryParam } = await params;
   const category = CATEGORIES.find(
-    (item) => item.slug === params.category
+    (item) => item.slug === categoryParam
   );
 
   if (!category) {
@@ -86,7 +87,7 @@ async function getData(category) {
 }
 
 export default async function CategoryPage({ params }) {
-  const category = params.category;
+  const { category } = await params;
   const categoryExists = CATEGORIES.some(
     (item) => item.slug === category
   );

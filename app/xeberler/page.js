@@ -2,12 +2,13 @@ import Link from 'next/link';
 import ArticleCard from '@/components/ArticleCard';
 import { supabase } from '@/lib/supabaseClient';
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 const PAGE_SIZE = 24;
 
 export async function generateMetadata({ searchParams }) {
-  const requestedPage = Number.parseInt(searchParams?.page || '1', 10);
+  const params = await searchParams;
+  const requestedPage = Number.parseInt(params?.page || '1', 10);
   const page =
     Number.isFinite(requestedPage) && requestedPage > 1
       ? requestedPage
@@ -23,7 +24,8 @@ export async function generateMetadata({ searchParams }) {
 }
 
 export default async function AllNewsPage({ searchParams }) {
-  const requestedPage = Number.parseInt(searchParams?.page || '1', 10);
+  const params = await searchParams;
+  const requestedPage = Number.parseInt(params?.page || '1', 10);
   const safeRequestedPage =
     Number.isFinite(requestedPage) && requestedPage > 0
       ? requestedPage

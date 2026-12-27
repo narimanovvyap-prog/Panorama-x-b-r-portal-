@@ -5,7 +5,7 @@ import HeroSlider from '@/components/HeroSlider';
 import NewsTicker from '@/components/NewsTicker';
 import { CATEGORIES } from '@/lib/categories';
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export const metadata = {
   alternates: {
@@ -52,26 +52,26 @@ async function getData() {
   ] = await Promise.all([
     supabase
       .from('articles')
-      .select('*')
+      .select('id,title,slug,excerpt,category,source,image_url,image_urls,video_url,is_featured,is_breaking,views,created_at')
       .order('created_at', { ascending: false })
       .limit(80),
 
     supabase
       .from('articles')
-      .select('*')
+      .select('id,title,slug,excerpt,category,source,image_url,image_urls,video_url,is_featured,is_breaking,views,created_at')
       .eq('is_featured', true)
       .order('created_at', { ascending: false })
       .limit(6),
 
     supabase
       .from('articles')
-      .select('*')
+      .select('id,title,slug,excerpt,category,source,image_url,image_urls,video_url,is_featured,is_breaking,views,created_at')
       .order('views', { ascending: false })
       .limit(6),
 
     supabase
       .from('articles')
-      .select('*')
+      .select('id,title,slug,excerpt,category,source,image_url,image_urls,video_url,is_featured,is_breaking,views,created_at')
       .eq('is_breaking', true)
       .order('created_at', { ascending: false })
       .limit(8),

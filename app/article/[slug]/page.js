@@ -2,8 +2,10 @@ import { supabase } from '@/lib/supabaseClient';
 import { categoryName, categoryColor } from '@/lib/categories';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import ViewTracker from '@/components/ViewTracker';
+import { sanitizeArticleHtml } from '@/lib/sanitizeArticleHtml';
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 async function getArticle(slug) {
   const { data, error } = await supabase
@@ -18,7 +20,8 @@ async function getArticle(slug) {
 }
 
 export async function generateMetadata({ params }) {
-  const article = await getArticle(params.slug);
+  const { slug } = await params;
+  const article = await getArticle(slug);
 
   if (!article) {
     return {
@@ -82,19 +85,12 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ArticlePage({ params }) {
-  const article = await getArticle(params.slug);
+  const { slug } = await params;
+  const article = await getArticle(slug);
 
   if (!article) {
     notFound();
   }
-
-  // ==========================================
-  // BAXIŞ SAYINI ARTIR
-  // ==========================================
-
-  await supabase.rpc('increment_views', {
-    article_id: article.id,
-  });
 
   const currentViews = Number(article.views || 0) + 1;
 
@@ -108,7 +104,7 @@ export default async function ArticlePage({ params }) {
   // XƏBƏR MƏTNİ
   // ==========================================
 
-  const cleanContent = article.content || '';
+  const cleanContent = sanitizeArticleHtml(article.content);
   const articleUrl =
     `https://panoramaxeber.info.az/article/${article.slug}`;
   const articleImages = [
@@ -130,7 +126,7 @@ export default async function ArticlePage({ params }) {
       .slice(0, 200),
     ...(articleImages.length > 0 ? { image: articleImages } : {}),
     datePublished: article.created_at,
-    dateModified: article.created_at,
+    dateModified: article.updated_at || article.created_at,
     author: {
       '@type': 'Organization',
       name: 'PANORAMA Xəbər Portalı',
@@ -193,6 +189,7 @@ export default async function ArticlePage({ params }) {
 
   return (
     <main className="min-h-screen bg-white">
+      <ViewTracker slug={article.slug} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

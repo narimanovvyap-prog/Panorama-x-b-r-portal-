@@ -32,6 +32,66 @@ alter table articles add column if not exists video_url text;
 alter table articles add column if not exists is_breaking boolean not null default false;
 alter table articles add column if not exists image_urls text[] not null default '{}'::text[];
 
+-- Existing malformed slugs are normalized before the constraint is applied.
+update public.articles
+set slug = (
+  left(
+    regexp_replace(
+      regexp_replace(lower(coalesce(slug, title, 'xeber')), '[^a-z0-9]+', '-', 'g'),
+      '^-+|-+$',
+      '',
+      'g'
+    ),
+    145
+  ) || '-' || left(id::text, 8)
+)
+where slug is null
+   or char_length(slug) > 160
+   or slug !~ '^[a-z0-9]+(-[a-z0-9]+)*$';
+
+alter table articles drop constraint if exists articles_slug_format_check;
+alter table articles add constraint articles_slug_format_check
+  check (
+    char_length(slug) between 1 and 160
+    and slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'
+  );
+
+create or replace function public.normalize_article_slug()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  normalized text;
+begin
+  if new.slug is not null
+     and char_length(new.slug) <= 160
+     and new.slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$' then
+    return new;
+  end if;
+
+  normalized := regexp_replace(
+    lower(coalesce(new.slug, new.title, 'xeber')),
+    '[^a-z0-9]+',
+    '-',
+    'g'
+  );
+  normalized := regexp_replace(normalized, '^-+|-+$', '', 'g');
+
+  if normalized = '' then
+    normalized := 'xeber';
+  end if;
+
+  new.slug := left(normalized, 151) || '-' || left(new.id::text, 8);
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_articles_normalize_slug on articles;
+create trigger trg_articles_normalize_slug
+  before insert or update of slug on articles
+  for each row execute function public.normalize_article_slug();
+
 create table if not exists advertisements (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -74,12 +134,52 @@ create trigger trg_advertisements_updated_at
   for each row execute function set_updated_at();
 
 -- 4) Baxış sayını təhlükəsiz artırmaq üçün funksiya
-create or replace function increment_views(article_id uuid)
-returns void as $$
+create or replace function public.increment_views(article_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
 begin
-  update articles set views = views + 1 where id = article_id;
+  update public.articles set views = views + 1 where id = article_id;
 end;
-$$ language plpgsql security definer;
+$$;
+
+revoke all on function public.increment_views(uuid) from public, anon, authenticated;
+grant execute on function public.increment_views(uuid) to service_role;
+
+create or replace function public.search_articles(
+  search_term text,
+  result_limit integer default 100
+)
+returns setof public.articles
+language sql
+stable
+security invoker
+set search_path = ''
+as $$
+  select articles.*
+  from public.articles
+  where to_tsvector(
+    'simple',
+    coalesce(articles.title, '') || ' ' ||
+    coalesce(articles.excerpt, '') || ' ' ||
+    coalesce(articles.content, '')
+  ) @@ plainto_tsquery('simple', coalesce(search_term, ''))
+  order by ts_rank(
+    to_tsvector(
+      'simple',
+      coalesce(articles.title, '') || ' ' ||
+      coalesce(articles.excerpt, '') || ' ' ||
+      coalesce(articles.content, '')
+    ),
+    plainto_tsquery('simple', coalesce(search_term, ''))
+  ) desc,
+  articles.created_at desc
+  limit greatest(1, least(coalesce(result_limit, 100), 100));
+$$;
+
+grant execute on function public.search_articles(text, integer) to anon, authenticated;
 
 -- 5) Row Level Security
 -- Admin email addresses are inserted manually in Supabase SQL Editor;
