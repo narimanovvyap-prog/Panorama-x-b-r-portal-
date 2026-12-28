@@ -374,7 +374,7 @@ export default async function ArticlePage({ params }) {
           />
 
           {article.image_url && (
-            <div className="order-1 lg:order-2 lg:sticky lg:top-24">
+            <div className="order-1 lg:order-2">
               <div
                 className="
                   mx-auto
