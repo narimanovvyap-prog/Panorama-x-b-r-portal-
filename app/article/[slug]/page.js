@@ -351,55 +351,59 @@ export default async function ArticlePage({ params }) {
         </div>
 
         {/* ==========================================
-            ƏSAS ŞƏKİL
+            MƏTN VƏ ƏSAS ŞƏKİL
         ========================================== */}
 
-        {article.image_url && (
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.65fr)_minmax(240px,0.75fr)]">
           <div
             className="
-              w-full
-              mb-9
-              bg-gray-100
-              rounded-2xl
-              overflow-hidden
-              border
-              border-gray-100
-              shadow-sm
+              order-2
+              max-w-none
+              text-gray-900
+              text-left
+              leading-relaxed
+              lg:order-1
             "
-          >
-            <img
-              src={article.image_url}
-              alt={article.title}
-              className="
-                w-full
-                h-auto
-                object-contain
-                block
-              "
-            />
-          </div>
-        )}
+            style={{
+              whiteSpace: 'pre-wrap',
+              textAlign: 'left',
+            }}
+            dangerouslySetInnerHTML={{
+              __html: cleanContent,
+            }}
+          />
 
-        {/* ==========================================
-            XƏBƏR MƏTNİ
-            ADMINDA NECƏ YAZILIBSA ELƏ QALSIN
-        ========================================== */}
-
-        <div
-          className="
-            max-w-none
-            text-gray-900
-            text-left
-            leading-relaxed
-          "
-          style={{
-            whiteSpace: 'pre-wrap',
-            textAlign: 'left',
-          }}
-          dangerouslySetInnerHTML={{
-            __html: cleanContent,
-          }}
-        />
+          {article.image_url && (
+            <div className="order-1 lg:order-2 lg:sticky lg:top-24">
+              <div
+                className="
+                  mx-auto
+                  max-w-xl
+                  overflow-hidden
+                  rounded-xl
+                  border
+                  border-gray-100
+                  bg-gray-100
+                  shadow-sm
+                  lg:max-w-none
+                "
+              >
+                <img
+                  src={article.image_url}
+                  alt={article.title}
+                  loading="eager"
+                  className="
+                    block
+                    aspect-[4/3]
+                    h-auto
+                    w-full
+                    object-cover
+                  "
+                />
+              </div>
+            </div>
+          )}
+        </div>
 
         {Array.isArray(article.image_urls) &&
           article.image_urls.length > 0 && (
