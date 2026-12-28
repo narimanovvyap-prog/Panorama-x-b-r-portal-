@@ -61,39 +61,6 @@ export default async function proxy(request) {
   }
 
   if (pathname.startsWith('/article/')) {
-    const slug = pathname.slice('/article/'.length).split('/')[0];
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 160) {
-      return notFoundResponse();
-    }
-
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-    if (supabaseUrl && anonKey) {
-      try {
-        const response = await fetch(
-          `${supabaseUrl}/rest/v1/articles?select=id&slug=eq.${encodeURIComponent(slug)}&limit=1`,
-          {
-            headers: {
-              apikey: anonKey,
-              Authorization: `Bearer ${anonKey}`,
-              Accept: 'application/json',
-            },
-            cache: 'no-store',
-          },
-        );
-
-        if (response.ok) {
-          const articles = await response.json();
-          if (!Array.isArray(articles) || articles.length === 0) {
-            return notFoundResponse();
-          }
-        }
-      } catch {
-        // If Supabase is temporarily unavailable, let the page handle the request.
-      }
-    }
-
     return NextResponse.next();
   }
 
