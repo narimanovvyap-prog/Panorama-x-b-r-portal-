@@ -9,6 +9,7 @@ const categories = new Set([
   'medeniyyet',
   'texnologiya',
   'cemiyyet',
+  'yap',
 ]);
 
 const staticPaths = new Set([
