@@ -394,10 +394,9 @@ export default async function ArticlePage({ params }) {
                   loading="eager"
                   className="
                     block
-                    aspect-[4/3]
                     h-auto
                     w-full
-                    object-cover
+                    object-contain
                   "
                 />
               </div>
