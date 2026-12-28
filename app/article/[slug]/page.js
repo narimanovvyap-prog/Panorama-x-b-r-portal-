@@ -230,14 +230,17 @@ export default async function ArticlePage({ params }) {
 
         <h1
           className="
-            text-3xl
-            md:text-5xl
-            lg:text-[52px]
-            font-extrabold
-            leading-[1.12]
-            tracking-tight
+            max-w-4xl
+            text-[28px]
+            sm:text-[32px]
+            md:text-[36px]
+            lg:text-[42px]
+            font-bold
+            leading-[1.18]
+            sm:leading-[1.16]
+            tracking-[-0.025em]
             text-gray-950
-            mb-6
+            mb-5
           "
         >
           {article.title}
