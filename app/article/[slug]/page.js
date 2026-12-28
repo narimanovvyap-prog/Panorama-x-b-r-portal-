@@ -354,7 +354,7 @@ export default async function ArticlePage({ params }) {
             MƏTN VƏ ƏSAS ŞƏKİL
         ========================================== */}
 
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.65fr)_minmax(240px,0.75fr)]">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,2.15fr)_minmax(210px,0.55fr)]">
           <div
             className="
               order-2
@@ -378,7 +378,7 @@ export default async function ArticlePage({ params }) {
               <div
                 className="
                   mx-auto
-                  max-w-xl
+                  max-w-[280px]
                   overflow-hidden
                   rounded-xl
                   border
